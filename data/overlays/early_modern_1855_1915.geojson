@@ -1,172 +1,853 @@
 {
-  "type": "FeatureCollection",
-  "id": "early_modern_1855_1915",
-  "name_ar": "إسكندرية الحديثة المبكرة 1855 – 1915 (إعادة بناء توضيحية)",
-  "generated_for": "MVP prototype — schematic reconstruction from 19th-century plans",
-  "attribution": "خرائط القرن 19 وبدايات 20 (منها خريطة 1915) وتوسعات 1805–1955 المتاحة عبر مرصد العمران برخصة مشاع إبداعي",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "urban_extent",
-        "name_ar": "نطاق العمران عام 1855",
-        "name_en": "Built-up extent, 1855",
-        "confidence": "estimated",
-        "note_ar": "المدينة قبل الطفرة العمرانية: كتلة متمركزة حول الميناء الشرقي والرمل، مع بحيرة مريوطية خلفها."
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [29.8850, 31.2035],
-          [29.9120, 31.2025],
-          [29.9215, 31.2070],
-          [29.9205, 31.2160],
-          [29.9050, 31.2185],
-          [29.8880, 31.2140],
-          [29.8850, 31.2035]
-        ]]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "urban_expansion",
-        "name_ar": "التوسع العمراني حتى 1915",
-        "name_en": "Expansion up to 1915",
-        "confidence": "estimated",
-        "note_ar": "امتداد غرباً وشرقاً مع الكورنيش ومحطة الرمل وحي الإفرنج، وظهور شبكة الشوارع المخططة."
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [29.8770, 31.2010],
-          [29.9260, 31.1990],
-          [29.9490, 31.2110],
-          [29.9450, 31.2290],
-          [29.9180, 31.2330],
-          [29.8900, 31.2270],
-          [29.8760, 31.2150],
-          [29.8770, 31.2010]
-        ]]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "coastline",
-        "name_ar": "خط ساحل 1855–1915",
-        "name_en": "1855–1915 shoreline",
-        "confidence": "high",
-        "note_ar": "الساحل قبل ردم مساحات الكورنيش الشرقية؛ يوضح لماذا تبدو بعض مناطق محطة الرمل اليوم أقرب للبحر مما كانت عليه."
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [29.8760, 31.2140],
-          [29.8875, 31.2148],
-          [29.8985, 31.2150],
-          [29.9095, 31.2155],
-          [29.9205, 31.2162],
-          [29.9330, 31.2195],
-          [29.9470, 31.2250]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "port",
-        "name_ar": "الميناء الشرقي والأرصفة القديمة",
-        "name_en": "Eastern Harbour & old quays",
-        "confidence": "high",
-        "note_ar": "حدود أحواض الميناء كما ظهرت في خرائط أواخر القرن 19 قبل تعديلات الأرصفة لاحقاً."
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [29.8985, 31.2150],
-          [29.9095, 31.2155],
-          [29.9120, 31.2210],
-          [29.9040, 31.2225],
-          [29.8985, 31.2200],
-          [29.8985, 31.2150]
-        ]]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "rail",
-        "name_ar": "خط السكة الحديد ومحطة الرمل",
-        "name_en": "Railway line & Raml station",
-        "confidence": "high",
-        "note_ar": "وصول القطار (1856) ثم محطة الرمل (1860) حددا نقطة التوسع شرقاً وولّدا شبكة الشوارع المحيطة."
-      },
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [[29.8775, 31.1960], [29.8960, 31.2030], [29.9120, 31.2075], [29.9230, 31.2092]],
-          [[29.9230, 31.2092], [29.9385, 31.2115]]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "street_major",
-        "name_ar": "الكورنيش القديم (واجهة الميناء)",
-        "name_en": "Old Corniche road",
-        "confidence": "high",
-        "note_ar": "محور الكورنيش كما كان قبل ردميات القرن العشرين."
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [29.8880, 31.2135],
-          [29.8985, 31.2142],
-          [29.9095, 31.2147],
-          [29.9205, 31.2155]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "street_minor",
-        "name_ar": "شبكة شوارع التوسع (توضيحية)",
-        "name_en": "Expansion street grid (schematic)",
-        "confidence": "estimated",
-        "note_ar": "الشبكة المخططة لحي الإفرنج ومحطة الرمل: بعض الشوارع ما تزال بنفس المحاور حتى اليوم."
-      },
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [[29.9265, 31.2055], [29.9400, 31.2150]],
-          [[29.9300, 31.2035], [29.9440, 31.2135]],
-          [[29.9235, 31.2125], [29.9415, 31.2075]],
-          [[29.9260, 31.2175], [29.9450, 31.2120]]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "quarter",
-        "name_ar": "بحيرة مريوطية خلف المدينة",
-        "name_en": "Marshy lake behind the town",
-        "confidence": "estimated",
-        "note_ar": "المناطق المنخفضة غرب وجنوب بحيرة مريوط التي جففت لاحقاً مع التوسع العمراني."
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [29.8820, 31.1880],
-          [29.9180, 31.1860],
-          [29.9210, 31.1950],
-          [29.8850, 31.1975],
-          [29.8820, 31.1880]
-        ]]
-      }
-    }
+ "type": "FeatureCollection",
+ "id": "early_modern_1855_1915",
+ "name_ar": "إسكندرية الحديثة المبكرة 1855–1915 — مُنتَجة من مرتكزات ممسوحة",
+ "name_en": "Early Modern Alexandria 1855–1915 — generated from surveyed anchors",
+ "generator": "scripts/build_layers.py",
+ "generated_from": "data/anchors.json",
+ "provenance": {
+  "method_ar": "لا خطوط يدوية: كل عنصر مشتق من هندسة ممسوحة أو مرتكز OSM أو معلمة موثقة، ويحمل method + anchored_on + source_ref.",
+  "osm_license": "© OpenStreetMap contributors (ODbL)",
+  "references": [
+   {
+    "id": "mit_grid",
+    "label_ar": "MIT — Alexandria: Historical Analysis (شبكة المدينة، قياس إمالة المحاور، وحدة الكتلة 167 م عند الفلكي)",
+    "url": "https://edubirdie.com/docs/massachusetts-institute-of-technology/4-175-case-studies-in-city-form/107975-alexandria-historical-analysis"
+   },
+   {
+    "id": "masress",
+    "label_ar": "Al-Masry Al-Youm — The Pearl of the Mediterranean (الحرية = الكانوبي، النبي دانيال = المحور إلى مريوط، السيزاريو عند سعد زغلول)",
+    "url": "https://www.masress.com/en/almasryalyoumen/425533"
+   },
+   {
+    "id": "bnf_tram",
+    "label_ar": "Bibliothèques d'Orient (BNF) — Alexandria: the Tramway (خط رملة 1860/1863، الترام الكهربي 1897–1904، المحطات)",
+    "url": "https://heritage.bnf.fr/bibliothequesorient/en/alexandria-tramway-symbol-modernity"
+   },
+   {
+    "id": "bnf_city",
+    "label_ar": "Bibliothèques d'Orient (BNF) — Alexandria 1800–1917 (سور ابن طولون، سكان 1848/1882/1907، ميادين القناصل/محمد علي، البلدية 1890، ردميات الكورنيش)",
+    "url": "https://heritage.bnf.fr/bibliothequesorient/en/alexandria-1"
+   },
+   {
+    "id": "majalla_tram",
+    "label_ar": "Al Majalla — Alexandria bids farewell to its historic tram (شبكة الترام الأصفر 1897: الميناء/البورصة، سانت كاترين، المكس، الكمس، رأس التين)",
+    "url": "https://en.majalla.com/node/329110/culture-social-affairs/alexandria-bids-farewell-its-historic-tram"
+   },
+   {
+    "id": "goddio",
+    "label_ar": "IEASM — Franck Goddio: Sunken civilisations, Alexandria (Portus Magnus، أنتيرودوس، التيمونيوم،Poseidium)",
+    "url": "https://www.franckgoddio.org/projects/sunken-civilizations/alexandria/"
+   },
+   {
+    "id": "bourse",
+    "label_ar": "Ahram français — La Bourse d'Égypte (بورصة الإسكندرية 1888، مبنى 1899 ثم لا بورس عند ميدان محمد علي)",
+    "url": "https://french.ahram.org.eg/News/9616.aspx"
+   },
+   {
+    "id": "museum",
+    "label_ar": "وزارة السياحة والآثار — المتحف اليوناني الروماني (قرار 1892، افتتاح 17 أكتوبر 1892، مبنى 1895)",
+    "url": "https://egymonuments.gov.eg/ar/museums/graeco-roman-museum"
+   },
+   {
+    "id": "italians",
+    "label_ar": "Feluccas — Italian Alexandria (كاتدرائية سانت كاترين اللاتينية 1831/1884، مسرح زيزنيا 1863، مبنى البورصة 1898)",
+    "url": "https://feluccas.com/your-egypt/italian-community-of-alexandria-a-lost-europe-on-the-mediterranean"
+   },
+   {
+    "id": "bombardment",
+    "label_ar": "Wikipedia — Bombardment of Alexandria (11–13 يوليو 1882 والحريق الذي أتى على الحي الأوروبي)",
+    "url": "https://en.wikipedia.org/wiki/Bombardment_of_Alexandria"
+   },
+   {
+    "id": "osm",
+    "label_ar": "OpenStreetMap via Overpass API (هندسة الشوارع والمحطات — ODbL)",
+    "url": "https://www.openstreetmap.org/copyright"
+   }
   ]
+ },
+ "derivation_info": {
+  "derivation": "مرتكزات أحياء/محطات ممسوحة + تواريخ موثقة (BNF/Al Majalla/Wikipedia)"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "1855_built_up_extent_ottoman_town_the_free_quarter",
+    "kind": "urban_extent",
+    "name_ar": "نطاق عمران 1855 — المدينة العثمانية + الحي الحر",
+    "name_en": "1855 built-up extent — Ottoman town & the 'free' quarter",
+    "note_ar": "حوالي 1850 كانت إسكندرية نحو 104 آلاف نسمة (1848) على جزأين: مدينة عثمانية على لسان الأرض بين فاروس والبر (الجمرك/الأنفوشي/رأس التين)، و«الحي الحر» حول ساحة القناصل (ميدان المنشية/أحمد عرابي اليوم)، خلف سور ابن طولون ومعه بساتين وأطلال.",
+    "note_en": "c.1850: ~104,189 people (1848 census) in the Ottoman tombolo town plus the 'free' quarter around Place des Consuls, behind the Tulunid wall.",
+    "confidence": "estimated",
+    "method": "مضلّع عبر مرتكزات الأحياء الممسوحة + وصف المصدر",
+    "anchored_on": "qaitbay_citadel, anfushi_school, ras_el_tin, tabiya_salih, qabbari, mansheya_sq",
+    "source_ref": "BNF — Alexandria 1800–1917 (سكان/أسوار/ردميات)",
+    "ref_id": "bnf_city",
+    "year_from": 1855,
+    "year_to": 1855,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.885398,
+       31.21375
+      ],
+      [
+       29.882271,
+       31.208612
+      ],
+      [
+       29.867243,
+       31.200533
+      ],
+      [
+       29.866667,
+       31.183333
+      ],
+      [
+       29.878725,
+       31.175097
+      ],
+      [
+       29.893263,
+       31.19887
+      ],
+      [
+       29.900725,
+       31.199991
+      ],
+      [
+       29.885398,
+       31.21375
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "1915_built_up_extent_the_coastal_city",
+    "kind": "urban_expansion",
+    "name_ar": "نطاق عمران 1915 — المدينة الممتدة على الساحل",
+    "name_en": "1915 built-up extent — the coastal city",
+    "note_ar": "بعد القصف والحريق (11–13 يوليو 1882) أعيد بناء الحي الأوروبي وتوسّع شرقاً نحو محطة القاهرة وباب رشيد؛ سكان 1882: 232 ألف، 1897: 319,766، 1907: نحو 400 ألف. البلدية المستقلة الأولى (5 يناير 1890) شقّت الشوارع وردمت من البحر لتغرس الكورنيش.",
+    "note_en": "After the 1882 bombardment and fire the European quarter was rebuilt and pushed east towards the Cairo station and Rosetta gate; the 1890 municipality reclaimed land for the Corniche.",
+    "confidence": "estimated",
+    "method": "مضلّع عبر مرتكزات أحياء/محطات ممسوحة (14 مرتكزاً)",
+    "anchored_on": "wardiyan … san_stefano (راجع anchors.json)",
+    "source_ref": "BNF — Alexandria 1800–1917 (سكان/أسوار/ردميات)",
+    "ref_id": "bnf_city",
+    "year_from": 1915,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.873889,
+       31.165556
+      ],
+      [
+       29.878725,
+       31.175097
+      ],
+      [
+       29.866667,
+       31.183333
+      ],
+      [
+       29.882271,
+       31.208612
+      ],
+      [
+       29.885398,
+       31.21375
+      ],
+      [
+       29.908956,
+       31.208664
+      ],
+      [
+       29.913465,
+       31.203114
+      ],
+      [
+       29.936545,
+       31.208423
+      ],
+      [
+       29.942636,
+       31.220467
+      ],
+      [
+       29.954196,
+       31.225299
+      ],
+      [
+       29.967932,
+       31.245218
+      ],
+      [
+       29.957296,
+       31.240071
+      ],
+      [
+       29.906759,
+       31.193363
+      ],
+      [
+       29.900725,
+       31.199991
+      ],
+      [
+       29.893263,
+       31.19887
+      ],
+      [
+       29.867243,
+       31.200533
+      ],
+      [
+       29.873889,
+       31.165556
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "fire_zone_july_1882",
+    "kind": "fire_zone",
+    "name_ar": "نطاق الحريق — يوليو 1882",
+    "name_en": "Fire zone — July 1882",
+    "note_ar": "الحريق الذي قام بعد القصف البريطاني أتى على أغنى أحياء المدينة (الحي الأوروبي) حول ميدان محمد علي/القناصل واستمر يومين؛ تقدير أن نحو 30% من القذائف سقطت داخل المدينة. النطاق هنا تمثيل بصري بمركز على الميدان، لا خريطة حريق رسمية.",
+    "note_en": "The fire after the British bombardment consumed the wealthy European quarter around Mohamed Ali square for two days. Shown as a visual radius, not an official fire map.",
+    "confidence": "estimated",
+    "method": "دائرة نصف قطرها 900 م حول مركز الحدث الموثق",
+    "anchored_on": "mansheya_sq (= Place Mohamed Ali)",
+    "source_ref": "Wikipedia — Bombardment of Alexandria · BNF",
+    "ref_id": "bombardment",
+    "year_from": 1882,
+    "year_to": 1882,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.902747,
+       31.19887
+      ],
+      [
+       29.902282,
+       31.201001
+      ],
+      [
+       29.900935,
+       31.202923
+      ],
+      [
+       29.898837,
+       31.204448
+      ],
+      [
+       29.896194,
+       31.205427
+      ],
+      [
+       29.893263,
+       31.205765
+      ],
+      [
+       29.890333,
+       31.205427
+      ],
+      [
+       29.887689,
+       31.204448
+      ],
+      [
+       29.885591,
+       31.202923
+      ],
+      [
+       29.884244,
+       31.201001
+      ],
+      [
+       29.88378,
+       31.19887
+      ],
+      [
+       29.884244,
+       31.196739
+      ],
+      [
+       29.885591,
+       31.194817
+      ],
+      [
+       29.887689,
+       31.193292
+      ],
+      [
+       29.890333,
+       31.192312
+      ],
+      [
+       29.893263,
+       31.191975
+      ],
+      [
+       29.896194,
+       31.192312
+      ],
+      [
+       29.898837,
+       31.193292
+      ],
+      [
+       29.900935,
+       31.194817
+      ],
+      [
+       29.902282,
+       31.196739
+      ],
+      [
+       29.902747,
+       31.19887
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "yellow_tram_raml_mansheya_ras_el_tin",
+    "kind": "tram",
+    "name_ar": "خط الترام الأصفر: محطة الرمل ← المنشية ← رأس التين",
+    "name_en": "Yellow tram: Raml → Mansheya → Ras el-Tin",
+    "note_ar": "أول خط كهربي افتُتح 11 سبتمبر 1897 (بين سانت كاترين والمكس) ومنه فروع إلى ساحة المنشية والكمس والجمرك ورأس التين؛ المحطة الرئيسية كانت عند الميناء أمام مبنى البورصة التاريخي.",
+    "note_en": "Tram/rail corridor built from documented lines, drawn over the modern surveyed alignment that still follows it.",
+    "confidence": "high",
+    "method": "مرتكزات محطات ممسوحة (OSM) على المحور الحالي للخط",
+    "anchored_on": "raml_station_sq → saad_zaghloul_sq → mansheya_sq → anfushi_school → ras_el_tin",
+    "source_ref": "BNF — Alexandria: the Tramway · Al Majalla (شبكة الترام الأصفر)",
+    "ref_id": "majalla_tram",
+    "year_from": 1897,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.900887,
+      31.201225
+     ],
+     [
+      29.899385,
+      31.201005
+     ],
+     [
+      29.893263,
+      31.19887
+     ],
+     [
+      29.882271,
+      31.208612
+     ],
+     [
+      29.867243,
+      31.200533
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "yellow_tram_mansheya_el_max",
+    "kind": "tram",
+    "name_ar": "خط الترام الأصفر: الميدان ← المكس",
+    "name_en": "Yellow tram: Mansheya → El Max",
+    "note_ar": "أحد فروع شبكة 1897: من ساحة المنشية غرباً إلى المكس.",
+    "note_en": "Tram/rail corridor built from documented lines, drawn over the modern surveyed alignment that still follows it.",
+    "confidence": "high",
+    "method": "مرتكزات محطات ممسوحة (OSM) على المحور الحالي للخط",
+    "anchored_on": "mansheya_sq → wardiyan → el_max",
+    "source_ref": "BNF — Alexandria: the Tramway · Al Majalla (شبكة الترام الأصفر)",
+    "ref_id": "majalla_tram",
+    "year_from": 1897,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.893263,
+      31.19887
+     ],
+     [
+      29.873889,
+      31.165556
+     ],
+     [
+      29.850278,
+      31.1525
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ramleh_electric_line_blue_raml_san_stefano",
+    "kind": "tram",
+    "name_ar": "خط رملة الكهربي (الأزرق): محطة الرمل ← سان ستيفانو",
+    "name_en": "Ramleh electric line (blue): Raml → San Stefano",
+    "note_ar": "بدأ كقطار بخاري 1863 (الخط الإيطالي Strada Ferrata tra Alessandria e Ramleh)، وكهرب عام 31 ديسمبر 1903 واكتمل في 25 يناير 1904؛ وصل إلى كلية فيكتوريا 1909.",
+    "note_en": "Tram/rail corridor built from documented lines, drawn over the modern surveyed alignment that still follows it.",
+    "confidence": "high",
+    "method": "مرتكزات محطات ممسوحة (OSM) على المحور الحالي للخط",
+    "anchored_on": "raml_station_sq → shallalat_gardens → sidi_gaber_sheikh → sidi_gaber → san_stefano",
+    "source_ref": "BNF — Alexandria: the Tramway · Al Majalla (شبكة الترام الأصفر)",
+    "ref_id": "majalla_tram",
+    "year_from": 1897,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.900887,
+      31.201225
+     ],
+     [
+      29.913465,
+      31.203114
+     ],
+     [
+      29.941741,
+      31.223479
+     ],
+     [
+      29.942636,
+      31.220467
+     ],
+     [
+      29.967932,
+      31.245218
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "alexandria_ramleh_line_1863_pre_electrification",
+    "kind": "rail",
+    "name_ar": "خط إسكندرية–رملة 1863 (قبل الكهرباء)",
+    "name_en": "Alexandria–Ramleh line, 1863 (pre-electrification)",
+    "note_ar": "منح الترخيص للمهندس السير Edward St John Fairman في 6 أغسطس 1860؛ الشركة تأسست 16 أبريل 1862؛ أول سكة فُرشت سبتمبر 1862 بجوار «مسلة كليوباترا»، وأول قطار بالخيول 8 يناير 1863، ثم البخار في أغسطس 1863، و12 محطة بحلول 1901.",
+    "note_en": "Concession 6 Aug 1860; company 16 Apr 1862; rails laid Sept 1862 near Cleopatra's Needles; first horse train 8 Jan 1863, steam from Aug 1863, 12 stations by 1901.",
+    "confidence": "estimated",
+    "method": "مسار على المحور الساحلي الحالي بين مرتكزات المحطات",
+    "anchored_on": "mansheya_sq, raml_station_sq, sidi_gaber, san_stefano",
+    "source_ref": "BNF — Alexandria: the Tramway · Al Majalla (شبكة الترام الأصفر)",
+    "ref_id": "bnf_tram",
+    "year_from": 1863,
+    "year_to": 1903,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.893263,
+      31.19887
+     ],
+     [
+      29.900725,
+      31.199991
+     ],
+     [
+      29.900887,
+      31.201225
+     ],
+     [
+      29.913465,
+      31.203114
+     ],
+     [
+      29.942636,
+      31.220467
+     ],
+     [
+      29.967932,
+      31.245218
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cairo_railway_reaches_alexandria_1856",
+    "kind": "station",
+    "name_ar": "وصول سكة حديد القاهرة — 1856",
+    "name_en": "Cairo railway reaches Alexandria, 1856",
+    "note_ar": "افتتاح خط القاهرة–إسكندرية 1856 هو نقطة البداية لعمران محطة الرمل والكورنيش؛ مبنى محطة مصر الحالي لاحق لتاريخ الافتتاح، لذلك نضع الحدث على مرتكز المحطة MMS.",
+    "note_en": "The 1856 Cairo–Alexandria line started the Raml/Corniche expansion; today's station building is later, so the event is pinned at the surveyed station node.",
+    "confidence": "high",
+    "method": "نقطة محطة ممسوحة (node 1125997846, Q958574)",
+    "anchored_on": "misr_station",
+    "source_ref": "New World Encyclopedia · BNF",
+    "ref_id": "bnf_city",
+    "year_from": 1856,
+    "year_to": 1856,
+    "point": true,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.906759,
+     31.193363
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "harbour_front_before_the_municipality_s_reclamation",
+    "kind": "coastline",
+    "name_ar": "واجهة الميناء والكورنيش قبل ردميات البلدية",
+    "name_en": "Harbour front before the municipality's reclamation",
+    "note_ar": "البلدية (من 1890) ردمت من البحر لتغرس الكورنيش على امتداد الميناء الشرقي؛ هذا الخط تقريب لموضع الشاطئ/الرصيف القديم قبل تلك الأشغال، ومقابله شريط اليابسة المستفادة في الطبقة البطلمية.",
+    "note_en": "After 1890 the municipality reclaimed land from the sea to lay the Corniche; this line approximates the earlier quay.",
+    "confidence": "estimated",
+    "method": "سلسلة مرتكزات على الواجهة + وصف ردميات البلدية",
+    "anchored_on": "anfushi_school, bibliotheca, caesareum_approx",
+    "source_ref": "BNF — Alexandria 1800–1917 (سكان/أسوار/ردميات)",
+    "ref_id": "bnf_city",
+    "year_from": 1882,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.882271,
+      31.208612
+     ],
+     [
+      29.908956,
+      31.208664
+     ],
+     [
+      29.900725,
+      31.199991
+     ],
+     [
+      29.900887,
+      31.201225
+     ],
+     [
+      29.913465,
+      31.203114
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "commercial_harbour_quays_1880_1915",
+    "kind": "port",
+    "name_ar": "الميناء التجاري والأرصفة (1880–1915)",
+    "name_en": "Commercial harbour & quays (1880–1915)",
+    "note_ar": "توسّع الميناء والترسانة (1835–1840) ثم أعمال الميناء لاحقاً جعلت إسكندرية الميناء الأول لمصر؛ قطن الدلتا كان يوزَّن ويُضغط هنا قبل التصدير، ومن هنا ثروة البورصة.",
+    "note_en": "Port and arsenal works from the 1830s made Alexandria Egypt's chief Mediterranean port; Delta cotton was pressed and shipped here — the source of the Bourse's wealth.",
+    "confidence": "estimated",
+    "method": "حدود حوض الميناء من polygon مرتكزات + وصف المصدر",
+    "anchored_on": "harbour_basin (anchors.json)",
+    "source_ref": "BNF — Alexandria 1800–1917 (سكان/أسوار/ردميات)",
+    "ref_id": "bnf_city",
+    "year_from": 1880,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.885398,
+       31.21375
+      ],
+      [
+       29.8964,
+       31.2113
+      ],
+      [
+       29.9026,
+       31.2072
+      ],
+      [
+       29.9017,
+       31.2031
+      ],
+      [
+       29.8945,
+       31.2049
+      ],
+      [
+       29.8887,
+       31.2096
+      ],
+      [
+       29.885398,
+       31.21375
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "rue_fouad_i_today_al_horeya_road",
+    "kind": "street_major",
+    "name_ar": "شارع فؤاد — طريق الحرية حالياً (Rue Fouad)",
+    "name_en": "Rue Fouad I — today Al Horeya Road",
+    "note_ar": "الاسم في خرائط أواخر القرن 19 وبدايات 20؛ نفس الهندسة الممسوحة التي تُظهر محور الشارع الكانوبي تحتها. في الطبقة الحديثة المبكرة يظهر الشارع كعمود فقري لشبكة وسط البلد.",
+    "note_en": "Its 1915 name; same surveyed geometry that reveals the Canopic axis beneath it.",
+    "confidence": "high",
+    "method": "هندسة ممسوحة (OSM way 24163307) + اسم تاريخي من alt_name في OSM",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "OSM alt_name: شارع فؤاد · خرائط 1915",
+    "ref_id": "osm",
+    "year_from": 1855,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.901169,
+      31.195985
+     ],
+     [
+      29.907696,
+      31.198485
+     ],
+     [
+      29.91431,
+      31.201023
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "el_nabi_daniel_street_the_old_soma_axis",
+    "kind": "street_major",
+    "name_ar": "شارع النبى دانيال — محور السوما القديم",
+    "name_en": "El Nabi Daniel Street — the old Soma axis",
+    "note_ar": "نفس المحور الشمال/جنوب البطلمي، لسه ماسك مساره في شبكة 1915: ميدان المنشية، المسرح الروماني، ومحطة الرمل على خطّه. الهندسة ممسوحة من OSM (way 25380975) مش مستنتجة.",
+    "note_en": "The same Ptolemaic N–S axis, still the spine of the 1915 grid: Mansheya, the Roman Theatre and Raml all sit on it. Geometry is surveyed OSM, not inferred.",
+    "confidence": "high",
+    "method": "هندسة ممسوحة (OSM way 25380975) + استمرار المحور حتى 1915",
+    "anchored_on": "node 6343485985 (مسجد النبي دانيال, Q12204300) → node 14071345115 (ميدان سعد زغلول) → node 5810401995 (تمثال سعد زغلول)",
+    "source_ref": "OSM · BNF Alexandria 1800–1917",
+    "ref_id": "osm",
+    "year_from": 1855,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.902403,
+      31.194532
+     ],
+     [
+      29.900713,
+      31.196995
+     ],
+     [
+      29.899385,
+      31.201005
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "port_sa_d_street_ex_rue_tigana",
+    "kind": "street_major",
+    "name_ar": "شارع بورسعيد (Rue Port-Saïd / Tigana)",
+    "name_en": "Port-Saïd Street (ex-Rue Tigana)",
+    "note_ar": "الاسم الفرنسي القديم (Rue Port-Saïd) لسه مسجّل في OSM على نفس الشارع — بقايا شبكة الحي الأوروبي اللي اتخطط بعد 1855 واتبنى تاني بعد حريق 1882.",
+    "note_en": "The old French name (Rue Port-Saïd) survives in OSM on the same street — fabric of the European quarter planned after 1855 and rebuilt after the 1882 fire.",
+    "confidence": "high",
+    "method": "هندسة ممسوحة من OSM + الاسم التاريخي في alt_name/name:fr",
+    "anchored_on": "OSM way 27000989 (out geom, Overpass 2026-12-31T11:12Z)",
+    "source_ref": "OSM (ODbL) · BNF — Alexandria 1800–1917",
+    "ref_id": "osm",
+    "year_from": 1855,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.912758,
+      31.208773
+     ],
+     [
+      29.913524,
+      31.209164
+     ],
+     [
+      29.914113,
+      31.209488
+     ],
+     [
+      29.91552,
+      31.210252
+     ],
+     [
+      29.916248,
+      31.210642
+     ],
+     [
+      29.916984,
+      31.211037
+     ],
+     [
+      29.918296,
+      31.211754
+     ],
+     [
+      29.918952,
+      31.212119
+     ],
+     [
+      29.919597,
+      31.212492
+     ],
+     [
+      29.920254,
+      31.212871
+     ],
+     [
+      29.920718,
+      31.213138
+     ],
+     [
+      29.921049,
+      31.21333
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mechref_street_ex_rue_suter",
+    "kind": "street_major",
+    "name_ar": "شارع مشرفة (Rue Suter سابقاً)",
+    "name_en": "Mechref Street (ex-Rue Suter)",
+    "note_ar": "الاسم الفرنسي القديم (Rue Suter) لسه مسجّل في OSM على نفس الشارع — بقايا شبكة الحي الأوروبي اللي اتخطط بعد 1855 واتبنى تاني بعد حريق 1882.",
+    "note_en": "The old French name (Rue Suter) survives in OSM on the same street — fabric of the European quarter planned after 1855 and rebuilt after the 1882 fire.",
+    "confidence": "high",
+    "method": "هندسة ممسوحة من OSM + الاسم التاريخي في alt_name/name:fr",
+    "anchored_on": "OSM way 9929693 (out geom, Overpass 2026-12-31T11:12Z)",
+    "source_ref": "OSM (ODbL) · BNF — Alexandria 1800–1917",
+    "ref_id": "osm",
+    "year_from": 1855,
+    "year_to": 1915,
+    "layer": "early_modern_1855_1915"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.906888,
+      31.208005
+     ],
+     [
+      29.906962,
+      31.20795
+     ],
+     [
+      29.90752,
+      31.207519
+     ],
+     [
+      29.908666,
+      31.206645
+     ],
+     [
+      29.909447,
+      31.206045
+     ],
+     [
+      29.909823,
+      31.205757
+     ],
+     [
+      29.91011,
+      31.205535
+     ],
+     [
+      29.910542,
+      31.205203
+     ],
+     [
+      29.910986,
+      31.204861
+     ],
+     [
+      29.911478,
+      31.204489
+     ],
+     [
+      29.911796,
+      31.204248
+     ],
+     [
+      29.912188,
+      31.203951
+     ],
+     [
+      29.912499,
+      31.2038
+     ]
+    ]
+   }
+  }
+ ]
 }

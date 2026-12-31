@@ -52,6 +52,7 @@ def rows(table, columns, records):
 
 
 def main():
+    anchors = load("anchors.json")
     layers = load("layers.json")
     landmarks = load("landmarks.json")
     tours = load("tours.json")
@@ -60,9 +61,18 @@ def main():
         "-- مولَّد آلياً بواسطة scripts/seed_from_json.py",
         f"-- {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
         "BEGIN;",
-        "TRUNCATE story_open_events, tour_progress, tours, layer_features, landmarks, layers CASCADE;",
+        "TRUNCATE story_open_events, tour_progress, tours, layer_features, landmarks, layers, sources CASCADE;",
         "",
     ]
+
+    # 0) مصادر المراجع (من anchors.json)
+    lines.append("-- sources")
+    for ref in anchors.get("references", []):
+        lines.append(
+            "INSERT INTO sources (id, label_ar, url) VALUES ("
+            + ", ".join([q(ref.get("id")), q(ref.get("label_ar")), q(ref.get("url"))])
+            + ") ON CONFLICT DO NOTHING;")
+    lines.append("")
 
     # 1) layers
     layer_cols = ["id", "title_ar", "title_en", "period_ar", "period_en", "year_from", "year_to",
@@ -72,7 +82,7 @@ def main():
 
     # 2) landmarks — الإحداثيات في JSON هي [lon, lat]
     lines.append("-- landmarks")
-    lm_cols = ["id", "layer_id", "name_ar", "name_en", "category", "short_summary", "short_summary_en",
+    lm_cols = ["id", "layer_id", "name_ar", "name_en", "category", "anchor", "short_summary", "short_summary_en",
                "full_story", "full_story_en", "confidence", "image_url", "audio_url",
                "source_ref", "source_ref_en", "sort_hint"]
     for i, lm in enumerate(landmarks):
@@ -107,10 +117,11 @@ def main():
     tour_cols = ["id", "title_ar", "title_en", "description_ar", "description_en", "duration_min", "published"]
     for tour in tours:
         ids = ", ".join(q(x) for x in tour["landmark_ids"])
+        lyr = ", ".join(q(x) for x in tour.get("layers", []))
         vals = ", ".join(q(tour.get(c)) for c in tour_cols)
         lines.append(
-            f"INSERT INTO tours ({', '.join(tour_cols)}, landmark_ids) "
-            f"VALUES ({vals}, ARRAY[{ids}]::text[]) ON CONFLICT DO NOTHING;"
+            f"INSERT INTO tours ({', '.join(tour_cols)}, landmark_ids, layers) "
+            f"VALUES ({vals}, ARRAY[{ids}]::text[], ARRAY[{lyr}]::text[]) ON CONFLICT DO NOTHING;"
         )
 
     lines.append("COMMIT;")

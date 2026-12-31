@@ -33,7 +33,9 @@ CREATE TABLE IF NOT EXISTS landmarks (
     name_ar         VARCHAR(150) NOT NULL,
     name_en         VARCHAR(150),
     category        VARCHAR(40) NOT NULL DEFAULT 'monument'
-                    CHECK (category IN ('monument','street','port','lost_site')),
+                    CHECK (category IN ('monument','street','port','lost_site','underwater',
+                                        'necropolis','square','religious','institution','infrastructure')),
+    anchor          VARCHAR(160),                               -- من أي مرتكز حقيقي أُخذ الموقع
     geom            GEOGRAPHY(Point, 4326) NOT NULL,    -- [lon, lat]
     short_summary   TEXT NOT NULL,                      -- سطرين عند أول ضغطة
     short_summary_en TEXT,
@@ -52,21 +54,37 @@ CREATE INDEX IF NOT EXISTS landmarks_geom_idx ON landmarks USING GIST (geom);
 CREATE INDEX IF NOT EXISTS landmarks_layer_idx ON landmarks (layer_id);
 CREATE INDEX IF NOT EXISTS landmarks_category_idx ON landmarks (category);
 
+-- 2b) جدول المراجع (يغذّي قائمة «المصادر» في الواجهة)
+CREATE TABLE IF NOT EXISTS sources (
+    id              VARCHAR(40) PRIMARY KEY,            -- 'goddio', 'bnf_tram' …
+    label_ar        TEXT NOT NULL,
+    url             TEXT,
+    license_note    TEXT
+);
+
 -- 3) العناصر المخططة في الطبقات (حدود المدينة، الشوارع، خط الساحل…)
 --    مفصولة عن الدبابيس لأن العرض متجهي والتحكم بالشفافية يكون على مستوى الـ kind
 CREATE TABLE IF NOT EXISTS layer_features (
     id              BIGSERIAL PRIMARY KEY,
     layer_id        VARCHAR(50) NOT NULL REFERENCES layers(id) ON DELETE CASCADE,
-    kind            VARCHAR(40) NOT NULL,               -- 'coastline' | 'street_major' | 'urban_extent' …
+    kind            VARCHAR(40) NOT NULL,               -- 'coastline' | 'street_major' | 'grid_minor' …
     name_ar         VARCHAR(150),
     name_en         VARCHAR(150),
-    note_ar         TEXT,                               -- يظهر في الـ popup عند الضغط على الخط
+    note_ar         TEXT,                               -- يظهر في الـ popup عند الضغط على العنصر
     note_en         TEXT,
     confidence      VARCHAR(20) NOT NULL DEFAULT 'estimated'
                     CHECK (confidence IN ('high','estimated')),
-    geom            GEOGRAPHY NOT NULL                   -- LINESTRING / MULTILINESTRING / POLYGON
+    -- ---- التوثيق: كل عنصر لازم يقدر يجاوب «ليه المكان ده؟» ----
+    method          TEXT NOT NULL,                      -- مثال: 'هندسة ممسوحة' / 'إزاحة موازية +334 م'
+    anchored_on     TEXT,                               -- مرجع OSM أو قائمة مرتكزات
+    source_ref      TEXT,                               -- اسم المصدر كما يظهر في الواجهة
+    ref_id          VARCHAR(40) REFERENCES sources(id) ON DELETE SET NULL,
+    year_from       INT,                                -- -300 أو 1882 …
+    year_to         INT,
+    geom            GEOGRAPHY NOT NULL                  -- POINT / LINESTRING / MULTILINESTRING / POLYGON
   );
-CREATE INDEX IF NOT EXISTS layer_features_layer_idx ON layer_features (layer_id);
+CREATE INDEX IF NOT EXISTS layer_features_layer_idx ON layer_features (layer_id, kind);
+CREATE INDEX IF NOT EXISTS layer_features_years_idx ON layer_features (layer_id, year_from, year_to);
 CREATE INDEX IF NOT EXISTS layer_features_geom_idx ON layer_features USING GIST (geom);
 
 -- 4) المسارات / الجولات (Retention)
@@ -78,6 +96,7 @@ CREATE TABLE IF NOT EXISTS tours (
     description_en  TEXT,
     duration_min    INT,
     landmark_ids    TEXT[] NOT NULL DEFAULT '{}',       -- مصفوفة مرتّبة بمعرّفات الدبابيس
+    layers          TEXT[],                             -- الطبقات التي تحتاجها الجولة
     published       BOOLEAN NOT NULL DEFAULT TRUE
 );
 
@@ -104,6 +123,17 @@ CREATE TABLE IF NOT EXISTS story_open_events (
 CREATE INDEX IF NOT EXISTS story_open_idx ON story_open_events (opened_at DESC, landmark_id);
 
 -- ---------- استعلامات جاهزة للواجهة ----------
+
+-- كل العناصر الصالحة في سنة معيّنة (أساس شريط الزمن الحقيقي بدل الطبقات الثابتة)
+CREATE OR REPLACE FUNCTION features_for_year(p_year INT)
+RETURNS TABLE (layer_id VARCHAR, kind VARCHAR, name_ar VARCHAR, confidence VARCHAR, geojson JSONB)
+LANGUAGE sql STABLE AS $$
+  SELECT lf.layer_id, lf.kind, lf.name_ar, lf.confidence,
+         ST_AsGeoJSON(lf.geom::geometry)::jsonb
+    FROM layer_features lf
+   WHERE (lf.year_from IS NULL OR lf.year_from <= p_year)
+     AND (lf.year_to   IS NULL OR lf.year_to   >= p_year);
+$$;
 
 -- دبابيس طبقة معيّنة داخل نطاق شاشة الخريطة
 -- SELECT * FROM v_landmarks_full

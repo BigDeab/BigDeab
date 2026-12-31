@@ -425,6 +425,83 @@ details.full p { font-size: 13.5px; line-height: 1.9; color: var(--ink-2); margi
 .btn.ghost { background: #fff; color: var(--accent-ink); }
 .btn:active { transform: scale(0.98); }
 
+
+/* ---------- فلاتر أنواع الدبابيس ---------- */
+.filters { margin: 12px 0 4px; }
+.mini-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+  font: 600 10.5px var(--font);
+  border-radius: 999px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+.mini-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font: 600 11px var(--font);
+  cursor: pointer;
+  transition: background .15s ease, opacity .15s ease;
+}
+.chip i { font-style: normal; opacity: .55; font-size: 10px; }
+.chip:hover { border-color: var(--accent); }
+.chip.off { opacity: .42; background: #eef0f2; text-decoration: line-through; }
+.chips-empty { font-size: 11px; color: var(--ink-2); opacity: .8; }
+
+/* ---------- عدّاد الدبابيس في صفوف الطبقات ---------- */
+.lr-count { font-size: 10.5px; color: var(--ink-2); background: rgba(23,34,44,.05); padding: 2px 5px; border-radius: 999px; }
+
+/* ---------- المنهجية والمراجع ---------- */
+.method { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.method h3, .legend h3, .notes h3 { margin-bottom: 4px; }
+.method-body { margin: 6px 0 0; font-size: 11px; line-height: 1.7; color: var(--ink-2); }
+.method-body code { background: rgba(23,34,44,.07); padding: 1px 4px; border-radius: 4px; font-size: 10px; }
+.refs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.refs a {
+  display: block;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--accent-ink);
+  text-decoration: none;
+  border-inline-start: 2px solid rgba(168,69,42,.35);
+  padding-inline-start: 7px;
+}
+.refs a:hover { background: rgba(168,69,42,.07); }
+
+/* ---------- عناصر الـ popup ---------- */
+.maplibregl-popup-content .ft-kind { font-size: 10.5px; color: var(--ink-2); margin-bottom: 2px; }
+.prov { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.prov summary { cursor: pointer; font-size: 11px; font-weight: 700; color: var(--accent-ink); list-style: none; }
+.prov summary::-webkit-details-marker { display: none; }
+.prov summary::before { content: "▸ "; }
+.prov[open] summary::before { content: "▾ "; }
+.prov div { font-size: 10.5px; line-height: 1.7; color: var(--ink-2); margin-top: 5px; }
+.prov b { color: var(--ink); }
+
+/* ---------- تبويبات الجولات ---------- */
+.tour-tabs { display: flex; gap: 5px; margin-bottom: 7px; overflow-x: auto; scrollbar-width: none; }
+.tour-tabs::-webkit-scrollbar { display: none; }
+.tour-tab {
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font: 600 11px var(--font);
+  cursor: pointer;
+}
+.tour-tab.active { background: #fff; color: var(--ink); border-color: #fff; }
+
 /* ---------- الدبابيس ---------- */
 .pin-wrap { width: 32px; height: 40px; }   /* غلاف الماركر — MapLibre يتحكم في موضعه */
 .pin {

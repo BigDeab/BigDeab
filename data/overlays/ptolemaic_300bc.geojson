@@ -1,170 +1,1188 @@
 {
-  "type": "FeatureCollection",
-  "id": "ptolemaic_300bc",
-  "name_ar": "إسكندرية البطلمية والرومانية (إعادة بناء توضيحية)",
-  "generated_for": "MVP prototype — schematic reconstruction, not a survey",
-  "attribution": "مستوحى من إعادة بناء محمود بك الفلكي (1866/1872) وخرائط الساحل السكندري",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "urban_extent",
-        "name_ar": "حدود المدينة البطلمية التقريبية",
-        "name_en": "Approximate Ptolemaic city extent",
-        "confidence": "estimated",
-        "note_ar": "النطاق العام للمسور القديم. الأجزاء المغمورة والمزاحة بالرواسب لا يمكن تحديدها بمسح دقيق من هذا النموذج."
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [29.8880, 31.1900],
-          [29.9255, 31.1885],
-          [29.9280, 31.2010],
-          [29.9160, 31.2052],
-          [29.9000, 31.2068],
-          [29.8885, 31.2055],
-          [29.8880, 31.1900]
-        ]]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "royal_quarter",
-        "name_ar": "الحي الملكي والبحيرات الداخلية (تقديري)",
-        "name_en": "Royal quarter & inner basins (estimated)",
-        "confidence": "estimated",
-        "note_ar": "منطقة لوخياس والميناء الملكي التي يُعتقد أنها غرقت أو تبدل خط ساحلها؛ موضحة كتقدير بصري لا كحدود أثرية مؤكدة."
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [29.8885, 31.2055],
-          [29.9000, 31.2068],
-          [29.8995, 31.2128],
-          [29.8880, 31.2120],
-          [29.8885, 31.2055]
-        ]]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "coastline",
-        "name_ar": "خط الساحل البطلمي التقديري",
-        "name_en": "Estimated Ptolemaic coastline",
-        "confidence": "estimated",
-        "note_ar": "البحر كان ينفذ إلى مناطق هي يابسة اليوم، بينما تقدّم الشاطئ شمالاً في منطقة المنشية وبحري بسبب رواسب هيبتاستاديوم."
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [29.8880, 31.2120],
-          [29.8995, 31.2128],
-          [29.9160, 31.2052],
-          [29.9280, 31.2010],
-          [29.9365, 31.1990]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "causeway",
-        "name_ar": "جسر هيبتاستاديوم",
-        "name_en": "Heptastadion causeway",
-        "confidence": "high",
-        "note_ar": "محور الجسر الواصل إلى جزيرة فاروس (نحو 7 أستادياً). اتساع اليابسة الحالية فوقه هو ما يجعل وسط الساحل هنا يبدو مختلفاً عن الخريطة القديمة."
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [29.8885, 31.2055],
-          [29.8840, 31.2088],
-          [29.8790, 31.2122]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "pharos",
-        "name_ar": "جزيرة فاروس (نطاق تقديري)",
-        "name_en": "Island of Pharos (approx. extent)",
-        "confidence": "estimated",
-        "note_ar": "جزيرة فاروس اندمجت باليابسة بعد تراكم الرواسب شرق الجسر؛ هذا النطاق توضيحي لموضعها التقريبي."
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [29.8700, 31.2100],
-          [29.8790, 31.2122],
-          [29.8775, 31.2175],
-          [29.8685, 31.2162],
-          [29.8700, 31.2100]
-        ]]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "street_major",
-        "name_ar": "الشارع الملكي (كانوبيك)",
-        "name_en": "Canopic Way (Royal Street)",
-        "confidence": "estimated",
-        "note_ar": "محور الشارع الرئيسي الممتد شرق–غرب من باب إلى باب. إعادة البناء هنا مبنية على شبكة محمود بك الفلكي، وليست خطاً مسحياً مؤكداً."
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [29.8885, 31.2046],
-          [29.8980, 31.2022],
-          [29.9090, 31.1998],
-          [29.9200, 31.1972],
-          [29.9280, 31.1955]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "street_minor",
-        "name_ar": "شبكة الشوارع المتقاطعة (توضيحية)",
-        "name_en": "Cross-street grid (schematic)",
-        "confidence": "estimated",
-        "note_ar": "نمط الشطرنج البطلمي (كل 1000 قدم تقريباً). المواقف الفردية للشوارع غير مؤكدة في النموذج الأولي."
-      },
-      "geometry": {
-        "type": "MultiLineString",
-        "coordinates": [
-          [[29.8940, 31.2060], [29.8955, 31.1900]],
-          [[29.9020, 31.2058], [29.9035, 31.1892]],
-          [[29.9100, 31.2050], [29.9115, 31.1888]],
-          [[29.9180, 31.2038], [29.9195, 31.1886]],
-          [[29.8890, 31.1960], [29.9270, 31.1946]],
-          [[29.8890, 31.2000], [29.9275, 31.1984]]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "kind": "quarter",
-        "name_ar": "حي البروكيون (الربع الجنوبي الغربي)",
-        "name_en": "Brucheion / south-west quarter",
-        "confidence": "estimated",
-        "note_ar": "تقدير لموضع الأحياء الجنوبية الغربية التي تضم اليوم مناطق مثل كوم الدكة وطريق القاهرة القديم."
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [29.8895, 31.1905],
-          [29.9090, 31.1890],
-          [29.9100, 31.1960],
-          [29.8895, 31.1972],
-          [29.8895, 31.1905]
-        ]]
-      }
-    }
+ "type": "FeatureCollection",
+ "id": "ptolemaic_300bc",
+ "name_ar": "إسكندرية البطلمية والرومانية — مُنتَجة من مرتكزات ممسوحة",
+ "name_en": "Ptolemaic–Roman Alexandria — generated from surveyed anchors",
+ "generator": "scripts/build_layers.py",
+ "generated_from": "data/anchors.json",
+ "provenance": {
+  "method_ar": "لا خطوط يدوية: كل عنصر مشتق من هندسة ممسوحة أو مرتكز OSM أو معلمة موثقة، ويحمل method + anchored_on + source_ref.",
+  "osm_license": "© OpenStreetMap contributors (ODbL)",
+  "references": [
+   {
+    "id": "mit_grid",
+    "label_ar": "MIT — Alexandria: Historical Analysis (شبكة المدينة، قياس إمالة المحاور، وحدة الكتلة 167 م عند الفلكي)",
+    "url": "https://edubirdie.com/docs/massachusetts-institute-of-technology/4-175-case-studies-in-city-form/107975-alexandria-historical-analysis"
+   },
+   {
+    "id": "masress",
+    "label_ar": "Al-Masry Al-Youm — The Pearl of the Mediterranean (الحرية = الكانوبي، النبي دانيال = المحور إلى مريوط، السيزاريو عند سعد زغلول)",
+    "url": "https://www.masress.com/en/almasryalyoumen/425533"
+   },
+   {
+    "id": "bnf_tram",
+    "label_ar": "Bibliothèques d'Orient (BNF) — Alexandria: the Tramway (خط رملة 1860/1863، الترام الكهربي 1897–1904، المحطات)",
+    "url": "https://heritage.bnf.fr/bibliothequesorient/en/alexandria-tramway-symbol-modernity"
+   },
+   {
+    "id": "bnf_city",
+    "label_ar": "Bibliothèques d'Orient (BNF) — Alexandria 1800–1917 (سور ابن طولون، سكان 1848/1882/1907، ميادين القناصل/محمد علي، البلدية 1890، ردميات الكورنيش)",
+    "url": "https://heritage.bnf.fr/bibliothequesorient/en/alexandria-1"
+   },
+   {
+    "id": "majalla_tram",
+    "label_ar": "Al Majalla — Alexandria bids farewell to its historic tram (شبكة الترام الأصفر 1897: الميناء/البورصة، سانت كاترين، المكس، الكمس، رأس التين)",
+    "url": "https://en.majalla.com/node/329110/culture-social-affairs/alexandria-bids-farewell-its-historic-tram"
+   },
+   {
+    "id": "goddio",
+    "label_ar": "IEASM — Franck Goddio: Sunken civilisations, Alexandria (Portus Magnus، أنتيرودوس، التيمونيوم،Poseidium)",
+    "url": "https://www.franckgoddio.org/projects/sunken-civilizations/alexandria/"
+   },
+   {
+    "id": "bourse",
+    "label_ar": "Ahram français — La Bourse d'Égypte (بورصة الإسكندرية 1888، مبنى 1899 ثم لا بورس عند ميدان محمد علي)",
+    "url": "https://french.ahram.org.eg/News/9616.aspx"
+   },
+   {
+    "id": "museum",
+    "label_ar": "وزارة السياحة والآثار — المتحف اليوناني الروماني (قرار 1892، افتتاح 17 أكتوبر 1892، مبنى 1895)",
+    "url": "https://egymonuments.gov.eg/ar/museums/graeco-roman-museum"
+   },
+   {
+    "id": "italians",
+    "label_ar": "Feluccas — Italian Alexandria (كاتدرائية سانت كاترين اللاتينية 1831/1884، مسرح زيزنيا 1863، مبنى البورصة 1898)",
+    "url": "https://feluccas.com/your-egypt/italian-community-of-alexandria-a-lost-europe-on-the-mediterranean"
+   },
+   {
+    "id": "bombardment",
+    "label_ar": "Wikipedia — Bombardment of Alexandria (11–13 يوليو 1882 والحريق الذي أتى على الحي الأوروبي)",
+    "url": "https://en.wikipedia.org/wiki/Bombardment_of_Alexandria"
+   },
+   {
+    "id": "osm",
+    "label_ar": "OpenStreetMap via Overpass API (هندسة الشوارع والمحطات — ODbL)",
+    "url": "https://www.openstreetmap.org/copyright"
+   }
   ]
+ },
+ "derivation_info": {
+  "derivation": "شبكة مولّدة من محور ممسوح (way 24163307) + وحدة كتلة 167 م + مرتكزات OSM",
+  "grid_rotation_deg": 65.86,
+  "angle_between_axes_deg": 87.6
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "canopic_way_al_horeya_axis",
+    "kind": "street_major",
+    "name_ar": "الشارع الكانوبي — محور شارع الحرية",
+    "name_en": "Canopic Way — Al Horeya axis",
+    "note_ar": "هذا الخط ليس تخييلياً: هو هندسة شارع الحرية الممسوحة في OpenStreetMap (way 24163307). الأدبيات ترى أن الشارع الكانوبي البطلمي يعيد نفس المحور، ولهذا يظهر اتساع الشارع وإمالته عن الشرق الصحيح في الخريطة الحديثة.",
+    "note_en": "Not a guess: this is the surveyed OSM geometry of Al Horeya Road (way 24163307). Literature identifies the Ptolemaic Canopic Way with this same axis.",
+    "confidence": "high",
+    "method": "هندسة ممسوحة + إمالة محسوبة 65.9° عن الشمال",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT — Alexandria Historical Analysis · OSM (ODbL)",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.901169,
+      31.195985
+     ],
+     [
+      29.907696,
+      31.198485
+     ],
+     [
+      29.91431,
+      31.201023
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "street_of_soma_el_nabi_daniel_axis",
+    "kind": "street_major",
+    "name_ar": "محور السوما — شارع النبى دانيال",
+    "name_en": "Street of Soma — El Nabi Daniel axis",
+    "note_ar": "المسار الممسوح لشارع النبى دانيال (من المسجد حتى ميدان سعد زغلول) هو المحور الشمال/جنوب في الشبكة البطلمية، والذى وصل قديماً بين الميناء الشرقي ومرسى مريوط. وبجواره مباشرة وُجدت السيزاريو (انظر الدبوس).",
+    "note_en": "The surveyed Nabi Daniel alignment is the N–S axis of the Ptolemaic grid, linking the Eastern Harbour to the lake harbour; the Caesareum sits on it.",
+    "confidence": "high",
+    "method": "هندسة ممسوحة (مسجد النبي دانيال → محطة الرمل) + تطابق المحور مع الكانوبي ≈ 88°",
+    "anchored_on": "node 6343485985 (مسجد النبي دانيال, Q12204300) → node 14071345115 (ميدان سعد زغلول) → node 5810401995 (تمثال سعد زغلول)",
+    "source_ref": "MIT / Masress · OSM (ODbL)",
+    "ref_id": "masress",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.902403,
+      31.194532
+     ],
+     [
+      29.900713,
+      31.196995
+     ],
+     [
+      29.899385,
+      31.201005
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "canopic_way_extended_beyond_survey",
+    "kind": "street_major_ext",
+    "name_ar": "امتداد الشارع الكانوبي خارج المقطع الممسوح",
+    "name_en": "Canopic Way — extended beyond survey",
+    "note_ar": "خط استقامة مشتق من المحور الممسوح — موضع الباب/الحدود غير مؤكد أثرياً.",
+    "note_en": "Straight-line derivation of the surveyed axis; gate positions not archaeologically fixed.",
+    "confidence": "estimated",
+    "method": "امتداد هندسي على استقامة المحور الممسوح",
+    "anchored_on": "امتداد على الاستقامة نفسها: البابان (الشمس/القمر) غير محدّدين بمسح.",
+    "source_ref": "امتداد على الاستقامة نفسها: البابان (الشمس/القمر) غير محدّدين بمسح.",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.88915,
+      31.191377
+     ],
+     [
+      29.901169,
+      31.195985
+     ],
+     [
+      29.907696,
+      31.198485
+     ],
+     [
+      29.91431,
+      31.201023
+     ],
+     [
+      29.922964,
+      31.20434
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "street_of_soma_extensions",
+    "kind": "street_major_ext",
+    "name_ar": "امتداد محور السوما نحو مريوط والميناء",
+    "name_en": "Street of Soma — extensions",
+    "note_ar": "خط استقامة مشتق من المحور الممسوح — موضع الباب/الحدود غير مؤكد أثرياً.",
+    "note_en": "Straight-line derivation of the surveyed axis; gate positions not archaeologically fixed.",
+    "confidence": "estimated",
+    "method": "امتداد هندسي على استقامة المحور الممسوح",
+    "anchored_on": "امتداد على الاستقامة نفسها حتى «مرسى مريوط» كما يصفه المؤرخون.",
+    "source_ref": "امتداد على الاستقامة نفسها حتى «مرسى مريوط» كما يصفه المؤرخون.",
+    "ref_id": "masress",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.905915,
+      31.186997
+     ],
+     [
+      29.902403,
+      31.194532
+     ],
+     [
+      29.900713,
+      31.196995
+     ],
+     [
+      29.899385,
+      31.201005
+     ],
+     [
+      29.893532,
+      31.213564
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "parallel_street_1670_m_inland",
+    "kind": "grid_minor",
+    "name_ar": "شارع موازٍ للكانوبي — 1670 م نحو مريوط والجنوب",
+    "name_en": "Parallel street — 1670 m (inland)",
+    "note_ar": "شوارع متوازية بفواصل وحدة الكتلة البطلمية عند محمود بك الفلكي (≈167 م للكتلة؛ 334 م = كتلتان). المواقع الفردية للشوارع القديمة غير مؤكدة، والتوازي مشتق رياضياً من المحور الممسوح.",
+    "note_en": "Parallels derived from the El-Falaki block module; individual ancient positions are not proven.",
+    "confidence": "estimated",
+    "method": "موازٍ للمحور الممسوح بإزاحة عمودية -1670 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT — وحدة الكتلة 167 م عند الفلكي",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.883024,
+      31.178239
+     ],
+     [
+      29.925333,
+      31.194458
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "parallel_street_1336_m_inland",
+    "kind": "grid_minor",
+    "name_ar": "شارع موازٍ للكانوبي — 1336 م نحو مريوط والجنوب",
+    "name_en": "Parallel street — 1336 m (inland)",
+    "note_ar": "شوارع متوازية بفواصل وحدة الكتلة البطلمية عند محمود بك الفلكي (≈167 م للكتلة؛ 334 م = كتلتان). المواقع الفردية للشوارع القديمة غير مؤكدة، والتوازي مشتق رياضياً من المحور الممسوح.",
+    "note_en": "Parallels derived from the El-Falaki block module; individual ancient positions are not proven.",
+    "confidence": "estimated",
+    "method": "موازٍ للمحور الممسوح بإزاحة عمودية -1336 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT — وحدة الكتلة 167 م عند الفلكي",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.881584,
+      31.180986
+     ],
+     [
+      29.923893,
+      31.197205
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "parallel_street_1002_m_inland",
+    "kind": "grid_minor",
+    "name_ar": "شارع موازٍ للكانوبي — 1002 م نحو مريوط والجنوب",
+    "name_en": "Parallel street — 1002 m (inland)",
+    "note_ar": "شوارع متوازية بفواصل وحدة الكتلة البطلمية عند محمود بك الفلكي (≈167 م للكتلة؛ 334 م = كتلتان). المواقع الفردية للشوارع القديمة غير مؤكدة، والتوازي مشتق رياضياً من المحور الممسوح.",
+    "note_en": "Parallels derived from the El-Falaki block module; individual ancient positions are not proven.",
+    "confidence": "estimated",
+    "method": "موازٍ للمحور الممسوح بإزاحة عمودية -1002 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT — وحدة الكتلة 167 م عند الفلكي",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.880145,
+      31.183733
+     ],
+     [
+      29.922454,
+      31.199952
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "parallel_street_668_m_inland",
+    "kind": "grid_minor",
+    "name_ar": "شارع موازٍ للكانوبي — 668 م نحو مريوط والجنوب",
+    "name_en": "Parallel street — 668 m (inland)",
+    "note_ar": "شوارع متوازية بفواصل وحدة الكتلة البطلمية عند محمود بك الفلكي (≈167 م للكتلة؛ 334 م = كتلتان). المواقع الفردية للشوارع القديمة غير مؤكدة، والتوازي مشتق رياضياً من المحور الممسوح.",
+    "note_en": "Parallels derived from the El-Falaki block module; individual ancient positions are not proven.",
+    "confidence": "estimated",
+    "method": "موازٍ للمحور الممسوح بإزاحة عمودية -668 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT — وحدة الكتلة 167 م عند الفلكي",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.878706,
+      31.18648
+     ],
+     [
+      29.921015,
+      31.202699
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "parallel_street_334_m_inland",
+    "kind": "grid_minor",
+    "name_ar": "شارع موازٍ للكانوبي — 334 م نحو مريوط والجنوب",
+    "name_en": "Parallel street — 334 m (inland)",
+    "note_ar": "شوارع متوازية بفواصل وحدة الكتلة البطلمية عند محمود بك الفلكي (≈167 م للكتلة؛ 334 م = كتلتان). المواقع الفردية للشوارع القديمة غير مؤكدة، والتوازي مشتق رياضياً من المحور الممسوح.",
+    "note_en": "Parallels derived from the El-Falaki block module; individual ancient positions are not proven.",
+    "confidence": "estimated",
+    "method": "موازٍ للمحور الممسوح بإزاحة عمودية -334 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT — وحدة الكتلة 167 م عند الفلكي",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.877266,
+      31.189227
+     ],
+     [
+      29.919575,
+      31.205446
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "parallel_street_334_m_seaward",
+    "kind": "grid_minor",
+    "name_ar": "شارع موازٍ للكانوبي — 334 م نحو الميناء والبحر",
+    "name_en": "Parallel street — 334 m (seaward)",
+    "note_ar": "شوارع متوازية بفواصل وحدة الكتلة البطلمية عند محمود بك الفلكي (≈167 م للكتلة؛ 334 م = كتلتان). المواقع الفردية للشوارع القديمة غير مؤكدة، والتوازي مشتق رياضياً من المحور الممسوح.",
+    "note_en": "Parallels derived from the El-Falaki block module; individual ancient positions are not proven.",
+    "confidence": "estimated",
+    "method": "موازٍ للمحور الممسوح بإزاحة عمودية +334 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT — وحدة الكتلة 167 م عند الفلكي",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.874388,
+      31.194721
+     ],
+     [
+      29.916697,
+      31.21094
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cross_street_s_2450_m",
+    "kind": "grid_cross",
+    "name_ar": "شارع قاطع — عند -2450 م على المحور",
+    "name_en": "Cross street — s=-2450 m",
+    "note_ar": "قاطع عمودي على الكانوبي بنفس وحدة الشبكة (تقديري).",
+    "note_en": "Perpendicular cross-street at the same grid module (estimated).",
+    "confidence": "estimated",
+    "method": "عمودي على المحور الممسوح كل 835 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.884015,
+      31.176347
+     ],
+     [
+      29.874319,
+      31.194853
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cross_street_s_1615_m",
+    "kind": "grid_cross",
+    "name_ar": "شارع قاطع — عند -1615 م على المحور",
+    "name_en": "Cross street — s=-1615 m",
+    "note_ar": "قاطع عمودي على الكانوبي بنفس وحدة الشبكة (تقديري).",
+    "note_en": "Perpendicular cross-street at the same grid module (estimated).",
+    "confidence": "estimated",
+    "method": "عمودي على المحور الممسوح كل 835 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.892044,
+      31.179425
+     ],
+     [
+      29.882348,
+      31.197931
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cross_street_s_780_m",
+    "kind": "grid_cross",
+    "name_ar": "شارع قاطع — عند -780 م على المحور",
+    "name_en": "Cross street — s=-780 m",
+    "note_ar": "قاطع عمودي على الكانوبي بنفس وحدة الشبكة (تقديري).",
+    "note_en": "Perpendicular cross-street at the same grid module (estimated).",
+    "confidence": "estimated",
+    "method": "عمودي على المحور الممسوح كل 835 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.900073,
+      31.182503
+     ],
+     [
+      29.890377,
+      31.201009
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cross_street_s_55_m",
+    "kind": "grid_cross",
+    "name_ar": "شارع قاطع — عند +55 م على المحور",
+    "name_en": "Cross street — s=+55 m",
+    "note_ar": "قاطع عمودي على الكانوبي بنفس وحدة الشبكة (تقديري).",
+    "note_en": "Perpendicular cross-street at the same grid module (estimated).",
+    "confidence": "estimated",
+    "method": "عمودي على المحور الممسوح كل 835 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.908102,
+      31.185581
+     ],
+     [
+      29.898406,
+      31.204087
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cross_street_s_890_m",
+    "kind": "grid_cross",
+    "name_ar": "شارع قاطع — عند +890 م على المحور",
+    "name_en": "Cross street — s=+890 m",
+    "note_ar": "قاطع عمودي على الكانوبي بنفس وحدة الشبكة (تقديري).",
+    "note_en": "Perpendicular cross-street at the same grid module (estimated).",
+    "confidence": "estimated",
+    "method": "عمودي على المحور الممسوح كل 835 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.916131,
+      31.188659
+     ],
+     [
+      29.906435,
+      31.207165
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "cross_street_s_1725_m",
+    "kind": "grid_cross",
+    "name_ar": "شارع قاطع — عند +1725 م على المحور",
+    "name_en": "Cross street — s=+1725 m",
+    "note_ar": "قاطع عمودي على الكانوبي بنفس وحدة الشبكة (تقديري).",
+    "note_en": "Perpendicular cross-street at the same grid module (estimated).",
+    "confidence": "estimated",
+    "method": "عمودي على المحور الممسوح كل 835 م",
+    "anchored_on": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+    "source_ref": "MIT",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.92416,
+      31.191737
+     ],
+     [
+      29.914464,
+      31.210243
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ptolemaic_roman_city_extent_estimated",
+    "kind": "urban_extent",
+    "name_ar": "نطاق المدينة البطلمية/الرومانية (مقدّر)",
+    "name_en": "Ptolemaic–Roman city extent (estimated)",
+    "note_ar": "مستطيل في إحداثيات الشبكة الممسوحة، مضبوط على مرتكزات: السرابيوم جنوباً، مقابر الأنفوشي غرباً (خارج السور)، الميناء الشرقي والحي الملكي شمالاً. الأدبيات تذكر محيطاً ≈ 15.8 كم للسور ودقة أقل بكثير لمواقع الأبراج.",
+    "note_en": "Rectangle in surveyed-grid space, calibrated on the Serapeum, the Anfushi necropolis (outside the walls) and the harbour. Gate/tower positions are not fixed.",
+    "confidence": "estimated",
+    "method": "مستطيل محوّر على الكانوبي: s∈[-2450,1950] م، n∈[-1900,350] م",
+    "anchored_on": "anchors: pompey_pillar, anfushi_tombs, bibliotheca, saad_zaghloul_sq",
+    "source_ref": "MIT (محيط 15.8 كم) · Strabo XVII.7",
+    "ref_id": "mit_grid",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.873596,
+       31.183851
+      ],
+      [
+       29.91996,
+       31.183904
+      ],
+      [
+       29.919928,
+       31.204183
+      ],
+      [
+       29.873564,
+       31.20413
+      ],
+      [
+       29.873596,
+       31.183851
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "eastern_harbour_portus_magnus_underwater_survey_zone",
+    "kind": "underwater",
+    "name_ar": "الميناء الشرقي — Portus Magnus (نطاق المسح تحت الماء)",
+    "name_en": "Eastern Harbour — Portus Magnus (underwater survey zone)",
+    "note_ar": "داخل هذا النطاق غرق الحي الملكي: جزيرة أنتيرودوس (على عمق ≈ 5 م) والتيمونيوم ولسان Boseidium وأرصفة الميناء، كما وثّقها مسح IEASM (سونار + قياس أعماق) منذ 1992. سبب الغرق هبوط الترسبات + زلزال/تسونامي 365 م، لا حدث ليلة واحدة.",
+    "note_en": "Within this zone lie the sunken royal quarter: Antirhodos (~5 m deep), the Timonium, the Poseidium promontory and harbour wharves, recorded by IEASM survey since 1992.",
+    "confidence": "high",
+    "method": "نطاق مسح غواص/سونار منشور (IEASM) — حدود مضبوطة على مرتكزات MMS",
+    "anchored_on": "qaitbay_citadel, bibliotheca, caesareum_approx",
+    "source_ref": "IEASM / F. Goddio, مسح Portus Magnus و Antirhodos من 1992 (سونار + bathymetry)، منطقة بحث ≈ 400 هكتار",
+    "ref_id": "goddio",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.8881,
+       31.2129
+      ],
+      [
+       29.8964,
+       31.2113
+      ],
+      [
+       29.9026,
+       31.2072
+      ],
+      [
+       29.9017,
+       31.2031
+      ],
+      [
+       29.8945,
+       31.2049
+      ],
+      [
+       29.8887,
+       31.2096
+      ],
+      [
+       29.8881,
+       31.2129
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "island_of_pharos_approximate_extent",
+    "kind": "island",
+    "name_ar": "جزيرة فاروس (نطاق تقديري)",
+    "name_en": "Island of Pharos (approximate extent)",
+    "note_ar": "جزيرة فاروس اتصلت بالبر عبر الهيبتاستاديوم ثم اندمجت باليابسة بعد ترسّب الرواسب؛ هذا النطاق توضيحي لموضعها التقريبي، وقمة البرج كانت تحت قلعة قايتباي مباشرة.",
+    "note_en": "Pharos merged with the mainland after the causeway trapped silt; the lighthouse stood under Qaitbay's citadel. Extent shown is approximate.",
+    "confidence": "estimated",
+    "method": "دائرة ممحورة على قلعة قايتباي بنصف قطر 950 م (تقديري)",
+    "anchored_on": "qaitbay_citadel (Q1938065)",
+    "source_ref": "Strabo XVII.7 · IEASM/CEA",
+    "ref_id": "goddio",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.883231,
+       31.21956
+      ],
+      [
+       29.881846,
+       31.21965
+      ],
+      [
+       29.880183,
+       31.218971
+      ],
+      [
+       29.878404,
+       31.217591
+      ],
+      [
+       29.876683,
+       31.215643
+      ],
+      [
+       29.87519,
+       31.21332
+      ],
+      [
+       29.874069,
+       31.210847
+      ],
+      [
+       29.873431,
+       31.208468
+      ],
+      [
+       29.873338,
+       31.206415
+      ],
+      [
+       29.873799,
+       31.204889
+      ],
+      [
+       29.874769,
+       31.20404
+      ],
+      [
+       29.876154,
+       31.20395
+      ],
+      [
+       29.877817,
+       31.204628
+      ],
+      [
+       29.879596,
+       31.206009
+      ],
+      [
+       29.881317,
+       31.207957
+      ],
+      [
+       29.88281,
+       31.21028
+      ],
+      [
+       29.883931,
+       31.212753
+      ],
+      [
+       29.884569,
+       31.215132
+      ],
+      [
+       29.884662,
+       31.217185
+      ],
+      [
+       29.884201,
+       31.218711
+      ],
+      [
+       29.883231,
+       31.21956
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "antirhodos_sunken_palace_island",
+    "kind": "island",
+    "name_ar": "أنتيرودوس (جزيرة القصر الغارقة)",
+    "name_en": "Antirhodos (sunken palace island)",
+    "note_ar": "جزيرة صغيرة عليها قصر بطلمي: رصّفها رخام مستورد، ووجدها فريق Goddio على عمق نحو 5 م تحت سطح الماء داخل الميناء الشرقي. الموقع هنا تقديري من خرائط النشر.",
+    "note_en": "Small island with a Ptolemaic palace on imported marble floors, found by Goddio's team about 5 m below the surface. Position here is approximate.",
+    "confidence": "estimated",
+    "method": "موضع من خرائط النشر الخاصة بـ IEASM — تقديري",
+    "anchored_on": "harbour_basin",
+    "source_ref": "IEASM / F. Goddio, مسح Portus Magnus و Antirhodos من 1992 (سونار + bathymetry)، منطقة بحث ≈ 400 هكتار",
+    "ref_id": "goddio",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.898961,
+       31.2072
+      ],
+      [
+       29.898806,
+       31.207785
+      ],
+      [
+       29.898357,
+       31.208313
+      ],
+      [
+       29.897658,
+       31.208731
+      ],
+      [
+       29.896777,
+       31.209
+      ],
+      [
+       29.8958,
+       31.209093
+      ],
+      [
+       29.894823,
+       31.209
+      ],
+      [
+       29.893942,
+       31.208731
+      ],
+      [
+       29.893243,
+       31.208313
+      ],
+      [
+       29.892794,
+       31.207785
+      ],
+      [
+       29.892639,
+       31.2072
+      ],
+      [
+       29.892794,
+       31.206615
+      ],
+      [
+       29.893243,
+       31.206087
+      ],
+      [
+       29.893942,
+       31.205669
+      ],
+      [
+       29.894823,
+       31.2054
+      ],
+      [
+       29.8958,
+       31.205307
+      ],
+      [
+       29.896777,
+       31.2054
+      ],
+      [
+       29.897658,
+       31.205669
+      ],
+      [
+       29.898357,
+       31.206087
+      ],
+      [
+       29.898806,
+       31.206615
+      ],
+      [
+       29.898961,
+       31.2072
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "heptastadion_causeway",
+    "kind": "causeway",
+    "name_ar": "جسر هيبتاستاديوم",
+    "name_en": "Heptastadion causeway",
+    "note_ar": "طوله موثّق عند الجغرافيين ≈ 7 أستادياً (1260 م). المسافة بين المرتكزين هنا 1270 م، أي فرق 10 م فقط — لذلك اخترنا المرتكز البري عند هذا الحد. الممر حجز الرواسب فوَلّد يابسة الجمرك/الأنفوشي/البحري الحالية.",
+    "note_en": "Length is documented at ~7 stadia (1260 m); the anchor pair measures 1270 m, which is why this landing point was chosen.",
+    "confidence": "high",
+    "method": "خط بين مرتكزين: موقع المنارة (MMS) ↔ الشاطئ القديم",
+    "anchored_on": "qaitbay_citadel + heptastadion.mainland_end_ll",
+    "source_ref": "سترابون XVII.7 (الوصف الكلاسيكي للهيبتاستاديوم) + موقع قلعة قايتباي MMS",
+    "ref_id": "goddio",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.885398,
+      31.21375
+     ],
+     [
+      29.89,
+      31.203
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "estimated_ptolemaic_shoreline",
+    "kind": "coastline",
+    "name_ar": "خط الساحل البطلمي التقديري",
+    "name_en": "Estimated Ptolemaic shoreline",
+    "note_ar": "البحر كان يدخل إلى ما هو يابسة اليوم: مناطق الجمرك والأنفوشي والأتارين نشأت فوق رواسب حجزها الهيبتاستاديوم، والحي الملكي انخفضت أرضه وصارت تحت الميناء. الإزاحة المرجعية ≈ 350 م عن الساحل الحالي.",
+    "note_en": "Today's tombolo districts were sea or silt: the Heptastadion trapped sediment, and the royal quarter subsided beneath the harbour.",
+    "confidence": "estimated",
+    "method": "سلسلة مرتكزات (قايتباي ← ملتقى الجسر ← السيزاريو ← المكتبة) بإزاحة 350 م",
+    "anchored_on": "qaitbay_citadel, heptastadion, caesareum_approx, bibliotheca",
+    "source_ref": "IEASM · BNF (ردميات البلدية لاحقاً)",
+    "ref_id": "bnf_city",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      29.8866,
+      31.2126
+     ],
+     [
+      29.89,
+      31.203
+     ],
+     [
+      29.8982,
+      31.2014
+     ],
+     [
+      29.9049,
+      31.2043
+     ],
+     [
+      29.9092,
+      31.2087
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "land_gained_since_the_heptastadion",
+    "kind": "reclaimed",
+    "name_ar": "يابسة ما بعد الهيبتاستاديوم (كانت ميناء/بحراً)",
+    "name_en": "Land gained since the Heptastadion",
+    "note_ar": "النطاق الذي تحوّل من ماء إلى يابسة عبر التراكم والردم — وهو سبب اختلاف خط البحر بين الطبقة البطلمية وخريطة اليوم في وسط البلد.",
+    "note_en": "Area that turned from water into land through silting and reclamation.",
+    "confidence": "estimated",
+    "method": "مضلّع بين خط الساحل القديم ومرتدّات الشاطئ الحالي",
+    "anchored_on": "coastline (أعلى), anfushi_school, ras_el_tin",
+    "source_ref": "IEASM · BNF",
+    "ref_id": "bnf_city",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.8866,
+       31.2126
+      ],
+      [
+       29.89,
+       31.203
+      ],
+      [
+       29.8982,
+       31.2014
+      ],
+      [
+       29.9049,
+       31.2043
+      ],
+      [
+       29.9092,
+       31.2087
+      ],
+      [
+       29.876,
+       31.2035
+      ],
+      [
+       29.8835,
+       31.2005
+      ],
+      [
+       29.887,
+       31.206
+      ],
+      [
+       29.8866,
+       31.2126
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "anfushi_necropolis_outside_the_walls",
+    "kind": "necropolis",
+    "name_ar": "مقابر الأنفوشي (خارج السور الغربي)",
+    "name_en": "Anfushi necropolis (outside the walls)",
+    "note_ar": "مقابر منحوتة بطلمية-رومانية عند الطرف الغربي للمدينة؛ وجودها خارج نطاق السور يستخدم عادةً لضبط الحد الغربي للمدينة المسوّرة.",
+    "note_en": "Ptolemaic–Roman rock-cut tombs used to bracket the western edge of the walled city.",
+    "confidence": "high",
+    "method": "دائرة بمرتكز موقع OSM موثق (Q20424374)",
+    "anchored_on": "anfushi_tombs",
+    "source_ref": "OSM Q20424374 · وزارة الآثار",
+    "ref_id": "osm",
+    "year_from": -300,
+    "year_to": 400,
+    "layer": "ptolemaic_300bc"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       29.880578,
+       31.202136
+      ],
+      [
+       29.880258,
+       31.203518
+      ],
+      [
+       29.87933,
+       31.204764
+      ],
+      [
+       29.877885,
+       31.205753
+      ],
+      [
+       29.876063,
+       31.206388
+      ],
+      [
+       29.874045,
+       31.206606
+      ],
+      [
+       29.872026,
+       31.206388
+      ],
+      [
+       29.870204,
+       31.205753
+      ],
+      [
+       29.868759,
+       31.204764
+      ],
+      [
+       29.867831,
+       31.203518
+      ],
+      [
+       29.867511,
+       31.202136
+      ],
+      [
+       29.867831,
+       31.200754
+      ],
+      [
+       29.868759,
+       31.199508
+      ],
+      [
+       29.870204,
+       31.198519
+      ],
+      [
+       29.872026,
+       31.197884
+      ],
+      [
+       29.874045,
+       31.197665
+      ],
+      [
+       29.876063,
+       31.197884
+      ],
+      [
+       29.877885,
+       31.198519
+      ],
+      [
+       29.87933,
+       31.199508
+      ],
+      [
+       29.880258,
+       31.200754
+      ],
+      [
+       29.880578,
+       31.202136
+      ]
+     ]
+    ]
+   }
+  }
+ ]
 }

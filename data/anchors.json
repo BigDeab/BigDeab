@@ -1,0 +1,511 @@
+{
+ "_meta": {
+  "title_ar": "مرتكزات رقمية حقيقية (Anchors) — تُبنى منها طبقات الـ GeoJSON",
+  "purpose": "كل نقطة/خط في الطبقات التاريخية مرتكز على إحداثي ممسوح من OpenStreetMap أو على معلمة موثقة في مصدر تاريخي/أثري. لا يُرسم أي خط يدوي بلا مصدر.",
+  "osm_attribution": "© OpenStreetMap contributors (ODbL) — سُحبت البيانات من Overpass API في 2026-12-31",
+  "projection_note": "الحسابات بإسقاط متساوي المستطيلات عند lat0/lon0 (دقة أفضل من 1 متر على مدى 3 كم).",
+  "origin": {
+   "lat0": 31.2010054,
+   "lon0": 29.8993853,
+   "named": "ميدان سعد زغلول (node 14071345115)"
+  },
+  "overpass_queries": [
+   "way[\"highway\"][\"name:ar\"~\"الحرية|Horreya\"](31.185,29.888,31.215,29.935);out geom;",
+   "nwr[\"historic\"=\"archaeological_site\"](31.190,29.895,31.210,31.000);out center;",
+   "nwr[\"name\"~\"قايتباي|المنشية|الكاتدرائية|إلياهو|المكتبة|الرمل|القباري|الورديان|سان ستيفانو\"](31.15,29.85,31.26,29.99);out center;"
+  ]
+ },
+ "params": {
+  "stadion_m": 180.0,
+  "heptastadion_stadia": 7,
+  "falaki_block_module_m": 167,
+  "grid_minor_spacing_m": 334,
+  "grid_major_spacing_m": 835,
+  "canopic_rotation_deg_measured": 65.8,
+  "canopic_rotation_note": "الزاوية محسوبة من هندسة شارع الحرية الممسوحة (OSM way 24163307) — تطابق وصف الأدبيات لإمالة الشبكة نحو الشمال الشرقي بدل الشرق الصحيح.",
+  "ancient_shore_offset_m": 350,
+  "shore_offset_note": "نطاق تقدري لحدّة ترسّب الرواسب أمام الجمرك/الأنفوشي بعد بناء الهيبتاستاديوم."
+ },
+ "surveyed_axes": {
+  "canopic_way": {
+   "osm_ref": "way 24163307 · name:ar طريق الحرية · wikidata Q112623772",
+   "modern_names": [
+    "طريق الحرية",
+    "شارع فؤاد (اسمها في خرائط 1915)",
+    "Rue Fouad I"
+   ],
+   "license": "ODbL",
+   "points_ll": [
+    [
+     31.1959849,
+     29.9011693
+    ],
+    [
+     31.1984848,
+     29.9076962
+    ],
+    [
+     31.2010225,
+     29.9143104
+    ]
+   ],
+   "extend_southwest_m": 1250,
+   "extend_northeast_m": 900,
+   "interpretation": "الأدبيات (وصف MIT/مصدر Masress) تُطابق الشارع الكانوبي بشارع الحرية الحالي؛ الامتادان خارج الهندسة الممسوحة مقدّران ويُعلَّمان confidence=estimated."
+  },
+  "soma_street": {
+   "osm_ref": "node 6343485985 (مسجد النبي دانيال, Q12204300) → node 14071345115 (ميدان سعد زغلول) → node 5810401995 (تمثال سعد زغلول)",
+   "modern_names": [
+    "شارع النبى دانيال",
+    "Q12218081"
+   ],
+   "points_ll": [
+    [
+     31.1945316,
+     29.9024027
+    ],
+    [
+     31.1969955,
+     29.9007133
+    ],
+    [
+     31.2010054,
+     29.8993853
+    ]
+   ],
+   "extend_northwest_m": 900,
+   "extend_southeast_m": 1500,
+   "interpretation": "وصف Masress/MIT: هذا المحور الشمالي-الجندي كان يربط الميناء الشرقي بمرسى مريوط؛ الامتادان مقدّران."
+  },
+  "street_suter": {
+   "osm_ref": "OSM way 9929693 (out geom, Overpass 2026-12-31T11:12Z)",
+   "name": "شارع دكتور على مصطفى مشرفه — شارع سوتر سابقاً",
+   "old_names": {
+    "fr": "Rue Suter",
+    "en": "Suter Street"
+   },
+   "points_ll": [
+    [
+     31.2080047,
+     29.9068878
+    ],
+    [
+     31.2079499,
+     29.9069615
+    ],
+    [
+     31.2075194,
+     29.9075196
+    ],
+    [
+     31.2066451,
+     29.9086656
+    ],
+    [
+     31.2060447,
+     29.9094468
+    ],
+    [
+     31.205757,
+     29.9098231
+    ],
+    [
+     31.205535,
+     29.9101099
+    ],
+    [
+     31.2052029,
+     29.910542
+    ],
+    [
+     31.2048614,
+     29.9109862
+    ],
+    [
+     31.2044891,
+     29.9114777
+    ],
+    [
+     31.204248,
+     29.911796
+    ],
+    [
+     31.2039511,
+     29.9121882
+    ],
+    [
+     31.2037996,
+     29.9124987
+    ]
+   ],
+   "interpretation": "المقطع الممسوح من شارع سوتر، واحد من شوارع الحي الأوروبي اللي اتخطط بعد 1855؛ الاسم القديم لسه مسجل alt_name في OSM.",
+   "source": "OSM (ODbL)"
+  },
+  "street_port_said": {
+   "osm_ref": "OSM way 27000989 (out geom, Overpass 2026-12-31T11:12Z)",
+   "name": "شارع بورسعيد — Rue Port-Saïd / Tigana",
+   "old_names": {
+    "fr": "Rue Port-Saïd / Rue Tigana",
+    "en": "Port Said Street"
+   },
+   "points_ll": [
+    [
+     31.2087734,
+     29.9127583
+    ],
+    [
+     31.2091639,
+     29.9135242
+    ],
+    [
+     31.2094876,
+     29.9141131
+    ],
+    [
+     31.2102516,
+     29.9155197
+    ],
+    [
+     31.2106422,
+     29.9162481
+    ],
+    [
+     31.2110371,
+     29.9169844
+    ],
+    [
+     31.2117536,
+     29.9182964
+    ],
+    [
+     31.2121194,
+     29.9189516
+    ],
+    [
+     31.2124917,
+     29.9195968
+    ],
+    [
+     31.2128707,
+     29.9202536
+    ],
+    [
+     31.2131385,
+     29.9207177
+    ],
+    [
+     31.2133298,
+     29.9210492
+    ]
+   ],
+   "used_span": "أول ~1.2 كم من المقطع الممسوح داخل وسط البلد (الباقي ممتد لجهة سيدي جابر خارج نطاق 1915 المعروض)",
+   "interpretation": "امتداد شارع بورسعيد الممسوح في حي شرق؛ الاسم الفرنسي التيجانا/بورسعيد محفوظ في tags OSM (alt_name:fr=Rue Tigana).",
+   "source": "OSM (ODbL)"
+  }
+ },
+ "anchors": {
+  "qaitbay_citadel": {
+   "lat": 31.2137497,
+   "lon": 29.8853977,
+   "osm": "way 28826432",
+   "wikidata": "Q1938065",
+   "label": "قلعة قايتباي (موقع المنارة)"
+  },
+  "pharos_node": {
+   "lat": 31.2139964,
+   "lon": 29.8856722,
+   "osm": "node 26544677",
+   "wikidata": "Q43244",
+   "label": "منارة الإسكندرية"
+  },
+  "kom_el_dikka_site": {
+   "lat": 31.1951552,
+   "lon": 29.9042516,
+   "osm": "way 28817193",
+   "wikidata": "Q12236559",
+   "label": "كوم الدكة"
+  },
+  "roman_theatre": {
+   "lat": 31.1946424,
+   "lon": 29.9040491,
+   "osm": "way 604768231",
+   "wikidata": "Q12192976",
+   "label": "المسرح الروماني"
+  },
+  "caesareum_approx": {
+   "lat": 31.199991,
+   "lon": 29.9007254,
+   "osm": "way 727880821",
+   "label": "موضع السيزاريو التقريبي الموثق في OSM"
+  },
+  "pompey_pillar": {
+   "lat": 31.1825811,
+   "lon": 29.8963926,
+   "osm": "node 1263172956",
+   "wikidata": "Q492487",
+   "label": "عمود السواري / السرابيوم"
+  },
+  "anfushi_tombs": {
+   "lat": 31.202136,
+   "lon": 29.8740445,
+   "osm": "node 12235059013",
+   "wikidata": "Q20424374",
+   "label": "مقابر الأنفوشي"
+  },
+  "shallalat_gardens": {
+   "lat": 31.2031141,
+   "lon": 29.913465,
+   "osm": "way 25723236",
+   "wikidata": "Q7487250",
+   "label": "حدائق الشلالات"
+  },
+  "bibliotheca": {
+   "lat": 31.2086641,
+   "lon": 29.9089558,
+   "osm": "way 28825451",
+   "wikidata": "Q501851",
+   "label": "مكتبة الإسكندرية"
+  },
+  "saad_zaghloul_sq": {
+   "lat": 31.2010054,
+   "lon": 29.8993853,
+   "osm": "node 14071345115",
+   "label": "ميدان سعد زغلول"
+  },
+  "raml_station_sq": {
+   "lat": 31.2012246,
+   "lon": 29.9008874,
+   "osm": "node 14071307396",
+   "wikidata": "Q4518509",
+   "label": "ميدان محطة الرمل"
+  },
+  "misr_station": {
+   "lat": 31.193363,
+   "lon": 29.9067595,
+   "osm": "node 1125997846",
+   "wikidata": "Q958574",
+   "label": "محطة مصر"
+  },
+  "mansheya_sq": {
+   "lat": 31.1988699,
+   "lon": 29.8932632,
+   "osm": "node 14086025201",
+   "label": "ميدان المنشية (أحمد عرابي / Place Mohamed Ali)"
+  },
+  "synagogue_eliyahu": {
+   "lat": 31.1992077,
+   "lon": 29.9005764,
+   "osm": "way 29975351",
+   "wikidata": "Q1331109",
+   "label": "كنيس إلياهو هانبي"
+  },
+  "st_mark_coptic": {
+   "lat": 31.1984052,
+   "lon": 29.8996311,
+   "osm": "way 29975362",
+   "wikidata": "Q1581553",
+   "label": "الكاتدرائية المرقسية (68 النبي دانيال)"
+  },
+  "st_mark_anglican": {
+   "lat": 31.1974104,
+   "lon": 29.8943632,
+   "osm": "way 1124094350",
+   "wikidata": "Q110259801",
+   "label": "كاتدرائية مار مرقس الأنجليكانية"
+  },
+  "greek_catholic_ch": {
+   "lat": 31.1960265,
+   "lon": 29.8925564,
+   "osm": "node 6595710485",
+   "label": "الكنيسة الكاثوليكية اليونانية"
+  },
+  "cavafy_marker": {
+   "lat": 31.1976466,
+   "lon": 29.9012685,
+   "osm": "node 9629067142",
+   "label": "علامة قسطنطين كفافيس"
+  },
+  "nabi_daniel_mosque": {
+   "lat": 31.1945316,
+   "lon": 29.9024027,
+   "osm": "node 6343485985",
+   "wikidata": "Q12204300",
+   "label": "مسجد النبي دانيال"
+  },
+  "ras_el_tin": {
+   "lat": 31.2005332,
+   "lon": 29.8672431,
+   "osm": "node 769118962",
+   "label": "رأس التين"
+  },
+  "tabiya_salih": {
+   "lat": 31.183333,
+   "lon": 29.866667,
+   "osm": "node 769118975",
+   "label": "طابية الصالح"
+  },
+  "qabbari": {
+   "lat": 31.175097,
+   "lon": 29.8787246,
+   "osm": "node 769118971",
+   "label": "القباري"
+  },
+  "wardiyan": {
+   "lat": 31.165556,
+   "lon": 29.873889,
+   "osm": "node 769118980",
+   "wikidata": "Q4518971",
+   "label": "الورديان"
+  },
+  "el_max": {
+   "lat": 31.1525,
+   "lon": 29.850278,
+   "osm": "node 769118963",
+   "wikidata": "Q4518631",
+   "label": "المكس"
+  },
+  "sidi_gaber": {
+   "lat": 31.2204673,
+   "lon": 29.9426357,
+   "osm": "node 4002201652",
+   "label": "سيدي جابر المحطة"
+  },
+  "sidi_gaber_sheikh": {
+   "lat": 31.2234788,
+   "lon": 29.9417414,
+   "osm": "node 4002201650",
+   "label": "سيدي جابر الشيخ"
+  },
+  "san_stefano": {
+   "lat": 31.2452178,
+   "lon": 29.9679321,
+   "osm": "node 1886590988",
+   "label": "سان ستيفانو"
+  },
+  "gleem": {
+   "lat": 31.2400711,
+   "lon": 29.9572961,
+   "osm": "node 9757506417",
+   "label": "جليم"
+  },
+  "kafr_abdo": {
+   "lat": 31.2252991,
+   "lon": 29.9541965,
+   "osm": "node 9621572768",
+   "wikidata": "Q4518645",
+   "label": "كفر عبده"
+  },
+  "camp_chezar": {
+   "lat": 31.2084233,
+   "lon": 29.9365449,
+   "osm": "node 9668183768",
+   "label": "كامب شيزار"
+  },
+  "anfushi_school": {
+   "lat": 31.2086119,
+   "lon": 29.8822714,
+   "osm": "node 4759244922",
+   "label": "الأنفوشي (مرتكز الساحل)"
+  }
+ },
+ "harbour_basin": {
+  "label_ar": "الميناء الشرقي — Portus Magnus",
+  "polygon_ll": [
+   [
+    31.2129,
+    29.8881
+   ],
+   [
+    31.2113,
+    29.8964
+   ],
+   [
+    31.2072,
+    29.9026
+   ],
+   [
+    31.2031,
+    29.9017
+   ],
+   [
+    31.2049,
+    29.8945
+   ],
+   [
+    31.2096,
+    29.8887
+   ]
+  ],
+  "source_ref": "IEASM / F. Goddio, مسح Portus Magnus و Antirhodos من 1992 (سونار + bathymetry)، منطقة بحث ≈ 400 هكتار",
+  "source_url": "https://www.franckgoddio.org/projects/sunken-civilizations/alexandria/"
+ },
+ "heptastadion": {
+  "sea_end_ll": [
+   31.2137497,
+   29.8853977
+  ],
+  "mainland_end_ll": [
+   31.203,
+   29.89
+  ],
+  "length_m_computed_note": "المسافة بين المرتكزين ≈ 1.27 كم = 7 أستادياً (سترابون) — لذلك اختير المرتكز البري عنده.",
+  "source_ref": "سترابون XVII.7 (الوصف الكلاسيكي للهيبتاستاديوم) + موقع قلعة قايتباي MMS"
+ },
+ "references": [
+  {
+   "id": "mit_grid",
+   "label_ar": "MIT — Alexandria: Historical Analysis (شبكة المدينة، قياس إمالة المحاور، وحدة الكتلة 167 م عند الفلكي)",
+   "url": "https://edubirdie.com/docs/massachusetts-institute-of-technology/4-175-case-studies-in-city-form/107975-alexandria-historical-analysis"
+  },
+  {
+   "id": "masress",
+   "label_ar": "Al-Masry Al-Youm — The Pearl of the Mediterranean (الحرية = الكانوبي، النبي دانيال = المحور إلى مريوط، السيزاريو عند سعد زغلول)",
+   "url": "https://www.masress.com/en/almasryalyoumen/425533"
+  },
+  {
+   "id": "bnf_tram",
+   "label_ar": "Bibliothèques d'Orient (BNF) — Alexandria: the Tramway (خط رملة 1860/1863، الترام الكهربي 1897–1904، المحطات)",
+   "url": "https://heritage.bnf.fr/bibliothequesorient/en/alexandria-tramway-symbol-modernity"
+  },
+  {
+   "id": "bnf_city",
+   "label_ar": "Bibliothèques d'Orient (BNF) — Alexandria 1800–1917 (سور ابن طولون، سكان 1848/1882/1907، ميادين القناصل/محمد علي، البلدية 1890، ردميات الكورنيش)",
+   "url": "https://heritage.bnf.fr/bibliothequesorient/en/alexandria-1"
+  },
+  {
+   "id": "majalla_tram",
+   "label_ar": "Al Majalla — Alexandria bids farewell to its historic tram (شبكة الترام الأصفر 1897: الميناء/البورصة، سانت كاترين، المكس، الكمس، رأس التين)",
+   "url": "https://en.majalla.com/node/329110/culture-social-affairs/alexandria-bids-farewell-its-historic-tram"
+  },
+  {
+   "id": "goddio",
+   "label_ar": "IEASM — Franck Goddio: Sunken civilisations, Alexandria (Portus Magnus، أنتيرودوس، التيمونيوم،Poseidium)",
+   "url": "https://www.franckgoddio.org/projects/sunken-civilizations/alexandria/"
+  },
+  {
+   "id": "bourse",
+   "label_ar": "Ahram français — La Bourse d'Égypte (بورصة الإسكندرية 1888، مبنى 1899 ثم لا بورس عند ميدان محمد علي)",
+   "url": "https://french.ahram.org.eg/News/9616.aspx"
+  },
+  {
+   "id": "museum",
+   "label_ar": "وزارة السياحة والآثار — المتحف اليوناني الروماني (قرار 1892، افتتاح 17 أكتوبر 1892، مبنى 1895)",
+   "url": "https://egymonuments.gov.eg/ar/museums/graeco-roman-museum"
+  },
+  {
+   "id": "italians",
+   "label_ar": "Feluccas — Italian Alexandria (كاتدرائية سانت كاترين اللاتينية 1831/1884، مسرح زيزنيا 1863، مبنى البورصة 1898)",
+   "url": "https://feluccas.com/your-egypt/italian-community-of-alexandria-a-lost-europe-on-the-mediterranean"
+  },
+  {
+   "id": "bombardment",
+   "label_ar": "Wikipedia — Bombardment of Alexandria (11–13 يوليو 1882 والحريق الذي أتى على الحي الأوروبي)",
+   "url": "https://en.wikipedia.org/wiki/Bombardment_of_Alexandria"
+  },
+  {
+   "id": "osm",
+   "label_ar": "OpenStreetMap via Overpass API (هندسة الشوارع والمحطات — ODbL)",
+   "url": "https://www.openstreetmap.org/copyright"
+  }
+ ]
+}

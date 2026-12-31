@@ -54,14 +54,30 @@
     <input type="range" id="opacity" min="0" max="100" step="1" value="75" aria-label="الشفافية" />
   </section>
 
+  <!-- فلترة الدبابيس حسب النوع (تظهر أنواع هذا العصر فقط) -->
+  <section class="filters">
+    <div class="row-label">
+      <span data-i18n="filter">أنواع الدبابيس في هذا العصر</span>
+      <button id="filter-all" class="mini-btn" data-i18n="show_all">الكل</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
   <section class="legend">
     <h3 data-i18n="legend">مفتاح الخريطة</h3>
     <ul id="legend-list"></ul>
   </section>
 
+  <!-- المنهجية: كيف بُنيت الطبقات -->
+  <section class="method">
+    <h3 data-i18n="method_title">منهجية الرسم</h3>
+    <p class="method-body" id="method-body"></p>
+  </section>
+
   <section class="notes">
     <h3 data-i18n="sources">المصادر والرخصة</h3>
     <div id="source-notes"></div>
+    <ul class="refs" id="refs"></ul>
     <p class="disclaimer" data-i18n="disclaimer">تنويه مصداقية</p>
   </section>
 </aside>
@@ -79,7 +95,11 @@
 </nav>
 
 <!-- شريط الجولة (retention) -->
-<div class="tour-strip" id="tour-strip" hidden></div>
+<div class="tour-strip" id="tour-strip" hidden>
+  <div class="tour-tabs" id="tour-tabs"></div>
+  <div class="tour-title" id="tour-title"></div>
+  <div class="tour-steps" id="tour-steps"></div>
+</div>
 
 <!-- ورقة القصة عند الضغط على الدبوس -->
 <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>

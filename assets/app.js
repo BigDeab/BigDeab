@@ -20,39 +20,78 @@ const MAX_BOUNDS = [[29.80, 31.13], [30.03, 31.29]];
 
 // نمط عرض كل نوع عنصر في الطبقات التاريخية
 const KIND_STYLE = {
-  urban_extent:    { fill: "#c98a2e", fillOpacity: 0.15, line: "#9a6a17", lineWidth: 1.8, dash: [2, 2] },
-  urban_expansion: { fill: "#7d9a5b", fillOpacity: 0.17, line: "#5a7440", lineWidth: 1.5, dash: [3, 3] },
+  // طبقات مخطّطة
+  urban_extent:    { fill: "#c98a2e", fillOpacity: 0.13, line: "#9a6a17", lineWidth: 1.8, dash: [2, 2] },
+  urban_expansion: { fill: "#7d9a5b", fillOpacity: 0.15, line: "#5a7440", lineWidth: 1.5, dash: [3, 3] },
+  reclaimed:       { fill: "#d8b98a", fillOpacity: 0.24, line: "#9a6a17", lineWidth: 1.1, dash: [1, 2] },
+  necropolis:      { fill: "#8b7f9c", fillOpacity: 0.20, line: "#6b5f7c", lineWidth: 1.2, dash: [2, 2] },
+  fire_zone:       { fill: "#c0392b", fillOpacity: 0.16, line: "#922b20", lineWidth: 1.4, dash: [3, 2] },
+  underwater:      { fill: "#2f6f95", fillOpacity: 0.30, line: "#1d4f6d", lineWidth: 1.6 },
+  island:          { fill: "#d8b98a", fillOpacity: 0.26, line: "#9a6a17", lineWidth: 1.4 },
+  port:            { fill: "#3d7ea6", fillOpacity: 0.26, line: "#275a79", lineWidth: 1.5 },
   royal_quarter:   { fill: "#8f6fb0", fillOpacity: 0.20, line: "#6b4c8c", lineWidth: 1.2, dash: [2, 2] },
-  pharos:          { fill: "#d8b98a", fillOpacity: 0.30, line: "#9a6a17", lineWidth: 1.4 },
   quarter:         { fill: "#c07f5a", fillOpacity: 0.14, line: "#9c5734", lineWidth: 1.2, dash: [2, 2] },
-  port:            { fill: "#3d7ea6", fillOpacity: 0.28, line: "#275a79", lineWidth: 1.5 },
+  // خطوط
   coastline:       { line: "#1f7a8c", lineWidth: 2.8, dash: [6, 4] },
-  causeway:        { line: "#8a5d14", lineWidth: 5.5 },
-  street_major:    { line: "#a8452a", lineWidth: 3.2 },
+  causeway:        { line: "#8a5d14", lineWidth: 6.0 },
+  street_major:    { line: "#a8452a", lineWidth: 3.4 },
+  street_major_ext:{ line: "#a8452a", lineWidth: 2.2, dash: [5, 4], opacity: 0.75 },
   street_minor:    { line: "#b0705c", lineWidth: 1.4, dash: [4, 3] },
+  grid_minor:      { line: "#b0705c", lineWidth: 1.15, dash: [4, 3], opacity: 0.8 },
+  grid_cross:      { line: "#c58f79", lineWidth: 1.0, dash: [2, 3], opacity: 0.7 },
+  tram:            { line: "#1f6f8c", lineWidth: 2.6, dash: [8, 3] },
   rail:            { line: "#2f3b45", lineWidth: 2.6, dash: [7, 4] },
+  // نقاط
+  station:         { circle: "#2f3b45", radius: 5, stroke: "#fff", strokeWidth: 2 },
 };
-
 // مفتاح الخريطة ( Legend ) بالعربي/الإنجليزي
 const KIND_LABEL = {
-  urban_extent:    ["نطاق المسور القديم", "Ancient city extent"],
-  urban_expansion: ["نطاق التوسع", "Urban expansion"],
-  royal_quarter:   ["حي ملكي / مناطق مغمورة", "Royal quarter / sunken area"],
-  pharos:          ["جزيرة فاروس", "Island of Pharos"],
-  quarter:         ["حي / منطقة", "District"],
+  urban_extent:    ["نطاق المدينة المسوّرة", "Walled city extent"],
+  urban_expansion: ["نطاق التوسع العمراني", "Urban expansion"],
+  reclaimed:       ["يابسة مستفادة من البحر", "Land gained from the sea"],
+  necropolis:      ["مقبرة خارج السور", "Necropolis"],
+  fire_zone:       ["نطاق دمار/حريق موثق", "Documented fire damage"],
+  underwater:      ["نطاق مسح تحت الماء", "Underwater survey zone"],
+  island:          ["جزيرة (نطاق تقديري)", "Island (approx.)"],
   port:            ["ميناء وحوض", "Harbour basin"],
+  royal_quarter:   ["حي ملكي", "Royal quarter"],
+  quarter:         ["حي / منطقة", "District"],
   coastline:       ["خط ساحل تاريخي", "Historic shoreline"],
   causeway:        ["جسر / ممر أرضي", "Causeway"],
-  street_major:    ["شارع رئيسي", "Major street"],
+  street_major:    ["محور شارع ممسوح", "Surveyed street axis"],
+  street_major_ext:["امتداد على الاستقامة", "Axis extension (derived)"],
   street_minor:    ["شبكة شوارع", "Street grid"],
+  grid_minor:      ["شبكة موازية مولّدة", "Generated parallels"],
+  grid_cross:      ["شبكة قاطعة مولّدة", "Generated cross-streets"],
+  tram:            ["خط ترام موثق", "Documented tram line"],
   rail:            ["سكة حديد", "Railway"],
+  station:         ["محطة (نقطة)", "Station (point)"],
 };
 
+// تصنيفات الدبابيس
+const CATEGORY_LABEL = {
+  monument:     ["معلم قائم", "Standing monument"],
+  street:       ["شارع / محور", "Street / axis"],
+  port:         ["ميناء", "Port"],
+  lost_site:    ["موقع اندثر", "Lost site"],
+  underwater:   ["تحت الماء", "Underwater"],
+  necropolis:   ["مقبرة / جبانة", "Necropolis"],
+  square:       ["ميدان", "Square"],
+  religious:    ["معبَد", "Place of worship"],
+  institution:  ["مؤسسة / ثقافة", "Institution"],
+  infrastructure:["بنية نقل", "Transport"],
+};
 const CATEGORY_ICON = {
   monument: "🏛️",
   street: "🚏",
   port: "⚓",
   lost_site: "🌀",
+  underwater: "🌊",
+  necropolis: "⚰️",
+  square: "⛲",
+  religious: "⛪",
+  institution: "✒️",
+  infrastructure: "🚋",
 };
 
 const I18N = {
@@ -63,9 +102,21 @@ const I18N = {
   legend:         ["مفتاح الخريطة", "Legend"],
   sources:        ["المصادر والرخصة", "Sources & licence"],
   disclaimer:     [
-      "تنويه مصداقية: بعض الخطوط في الطبقات القديمة إعادة بناء أثرية تقريبية (مستوحاة من خريطة محمود بك الفلكي 1866/1872) وليست مسحاً دقيقاً 100٪. أي خط أو دبوس عليه علامة «تقديري» يعني أن موضعه مستنتج وليس مؤكداً بمسح أثري.",
-      "Credibility note: several lines in the older layers are approximate archaeological reconstructions (after Mahmoud Bey El-Falaki, 1866/1872), not a 100% survey. Anything marked “estimated” is inferred, not excavated position.",
+      "تنويه مصداقية: المحاور المرسومة بخط متصل مأخوذة من هندسة شوارع ممسوحة (OpenStreetMap) ومن مرتكزات مواقع أثرية موثقة، أما الشبكات المتقطّعة فمولّدة رياضياً من وحدة الكتلة عند محمود بك الفلكي (≈167 م) وهي تقديرية. كل عنصر يعرض «لماذا هذا الموقع؟» بمصدره.",
+      "Credibility note: solid axes come from surveyed street geometry (OpenStreetMap) and documented site anchors; dashed grids are mathematically derived from El-Falaki's ~167 m block module and are estimates. Every feature exposes “Why here?” with its source.",
   ],
+  filter:         ["أنواع الدبابيس في هذا العصر", "Pin types in this era"],
+  show_all:       ["الكل", "All"],
+  method_title:   ["منهجية الرسم", "How this was drawn"],
+  method_body:    [
+      "لا خط يدوي: كل عنصر مشتق من (1) هندسة شارع ممسوحة، أو (2) مرتكز موقع حقيقي من OpenStreetMap، أو (3) معلمة موثّقة في مصدر. يعيد توليد الطبقات أمر: python3 scripts/build_layers.py من data/anchors.json.",
+      "No hand-drawn lines: every feature comes from (1) surveyed street geometry, (2) a real OSM site anchor, or (3) a documented parameter. Regenerate with: python3 scripts/build_layers.py from data/anchors.json.",
+  ],
+  tours:          ["جولات", "Tours"],
+  pins_count:     ["دبوس", "pins"],
+  axis_note:      ["المحوران الممسوحان متعامدان بزاوية", "The two surveyed axes meet at"],
+  why_here:       ["لماذا هذا الموقع؟", "Why here?"],
+  anchor:         ["المرتكز", "Anchor"],
   base_locked:    ["أساس مرجعي — ثابت", "Reference base — locked"],
   read_full:      ["أكمل القصة", "Read the full story"],
   source:         ["المصدر", "Source"],
@@ -97,8 +148,10 @@ const state = {
   activeLayerId: null,
   opacity: 0.75,
   visible: {},          // layer_id -> bool
-  markers: [],          // { marker, el, lm }
+  markers: [],          // { marker, el, wrap, lm }
   doneSteps: new Set(),
+  hiddenCats: new Set(),
+  activeTour: 0,
   tilesWarned: false,
 };
 
@@ -206,6 +259,7 @@ Promise.all([
       buildLegend();
       buildTimeline();
       buildLayerRows();
+      bindFilterAll();
       buildSourceNotes();
       buildTour();
       applyStaticI18n();
@@ -255,6 +309,7 @@ function buildOverlayLayers() {
         }
 
         if (s.line) {
+          const base = s.opacity ?? 0.92;
           const styleId = `${srcId}-${kind}-line`;
           map.addLayer({
             id: styleId,
@@ -265,11 +320,30 @@ function buildOverlayLayers() {
             paint: {
               "line-color": s.line,
               "line-width": s.lineWidth,
-              "line-opacity": 0.92 * state.opacity,
+              "line-opacity": base * state.opacity,
               ...(s.dash ? { "line-dasharray": s.dash } : {}),
             },
           });
-          state.drawn.push({ styleId, layerId: layer.id, kind, type: "line", base: 0.92 });
+          state.drawn.push({ styleId, layerId: layer.id, kind, type: "line", base });
+        }
+
+        // عناصر نقطية (محطة ممسوحة)
+        if (s.circle) {
+          const styleId = `${srcId}-${kind}-circle`;
+          map.addLayer({
+            id: styleId,
+            type: "circle",
+            source: srcId,
+            filter,
+            paint: {
+              "circle-color": s.circle,
+              "circle-radius": s.radius,
+              "circle-stroke-color": s.stroke,
+              "circle-stroke-width": s.strokeWidth,
+              "circle-opacity": state.opacity,
+            },
+          });
+          state.drawn.push({ styleId, layerId: layer.id, kind, type: "circle", base: 1 });
         }
       });
 
@@ -287,15 +361,32 @@ function buildOverlayLayers() {
 function openFeaturePopup(feature, layer, lngLat) {
   if (!feature) return;
   const p = feature.properties;
+  const ar = state.lang === "ar";
   const est = p.confidence === "estimated";
+  const kindLabel = (KIND_LABEL[p.kind] || [p.kind, p.kind])[ar ? 0 : 1];
+  const years = p.year_from != null
+    ? ` · ${fmtYear(Number(p.year_from))}${p.year_to && p.year_to !== p.year_from ? " → " + fmtYear(Number(p.year_to)) : ""}`
+    : "";
+  const prov = [];
+  if (p.method) prov.push(`<b>${ar ? "رُسم بـ:" : "Drawn by:"}</b> ${p.method}`);
+  if (p.anchored_on) prov.push(`<b>${ar ? "مرتّكز على:" : "Anchored on:"}</b> ${p.anchored_on}`);
+  if (p.source_ref) prov.push(`<b>${ar ? "المصدر:" : "Source:"}</b> ${p.source_ref}`);
+
   const html = `
-    <div class="ft-name">${state.lang === "ar" ? p.name_ar : p.name_en || p.name_ar}</div>
+    <div class="ft-name">${ar ? p.name_ar : p.name_en || p.name_ar}</div>
+    <div class="ft-kind">${kindLabel}${years}</div>
     <div class="badges" style="margin:4px 0 6px">
-      <span class="badge layer">${pick(layer, "title")} · ${layer.period_ar || layer.period_en || ""}</span>
-      <span class="badge ${est ? "estimated" : "high"}">${est ? t("estimated") : t("high")}</span>
+      <span class="badge layer">${pick(layer, "title")}</span>
+      <span class="badge ${est ? "estimated" : "high"}">${est ? "📐 " + t("estimated") : "✅ " + t("high")}</span>
     </div>
-    <div class="ft-note">${p.note_ar || p.note_en || ""}</div>`;
-  new maplibregl.Popup({ maxWidth: "280px", offset: 8 }).setLngLat(lngLat).setHTML(html).addTo(map);
+    <div class="ft-note">${ar ? p.note_ar : p.note_en || p.note_ar}</div>
+    ${prov.length ? `<details class="prov"><summary>${ar ? "لماذا هذا الموقع؟" : "Why here?"}</summary><div>${prov.join("<br>")}</div></details>` : ""}`;
+  new maplibregl.Popup({ maxWidth: "300px", offset: 8 }).setLngLat(lngLat).setHTML(html).addTo(map);
+}
+
+function fmtYear(y) {
+  if (y == null) return "";
+  return y < 0 ? `${Math.abs(y)} ${state.lang === "ar" ? "ق.م" : "BC"}` : `${y} ${state.lang === "ar" ? "م" : "AD"}`;
 }
 
 /* ---------------- الدبابيس ---------------- */
@@ -339,11 +430,57 @@ function onPinClick(lm) {
 }
 
 function refreshPinStates() {
-  state.markers.forEach(({ el, lm }) => {
+  let shown = 0;
+  state.markers.forEach(({ el, wrap, lm }) => {
     const isCurrent = lm.layer_id === "current";
+    const off = state.hiddenCats.has(lm.category);
+    wrap.style.display = off ? "none" : "";
     el.classList.toggle("dim", lm.layer_id !== state.activeLayerId);
     el.classList.toggle("current", isCurrent);
     el.classList.toggle("active", lm.id === activeLandmark.id);
+    if (!off) shown++;
+  });
+  buildChips();
+  syncLayerRows();
+  return shown;
+}
+
+// رقائق فلترة بأنواع هذا العصر فقط
+function buildChips() {
+  const box = $("#chips");
+  if (!box) return;
+  const inEra = state.landmarks.filter((l) => l.layer_id === state.activeLayerId);
+  const cats = Array.from(new Set(inEra.map((l) => l.category)));
+  box.innerHTML = "";
+  if (!cats.length) {
+    const p = document.createElement("span");
+    p.className = "chips-empty";
+    p.textContent = state.lang === "ar" ? "لا دبابيس في هذا العصر" : "No pins in this era";
+    box.appendChild(p);
+    return;
+  }
+  cats.forEach((c) => {
+    const n = inEra.filter((l) => l.category === c).length;
+    const b = document.createElement("button");
+    b.className = "chip" + (state.hiddenCats.has(c) ? " off" : "");
+    b.dataset.cat = c;
+    b.innerHTML = `${CATEGORY_ICON[c] || "📍"} ${(CATEGORY_LABEL[c] || [c, c])[state.lang === "ar" ? 0 : 1]} <i>${n}</i>`;
+    b.addEventListener("click", () => {
+      if (state.hiddenCats.has(c)) state.hiddenCats.delete(c);
+      else state.hiddenCats.add(c);
+      refreshPinStates();
+    });
+    box.appendChild(b);
+  });
+}
+
+// زر «الكل» يلغي فلاتر الأنواع
+function bindFilterAll() {
+  const b = $("#filter-all");
+  if (!b) return;
+  b.addEventListener("click", () => {
+    state.hiddenCats.clear();
+    refreshPinStates();
   });
 }
 
@@ -355,12 +492,7 @@ function openStory(lm) {
 
   const layer = state.layers.find((l) => l.id === lm.layer_id) || {};
   const est = lm.confidence === "estimated";
-  const catLabel = {
-    monument: ["معلم", "Monument"],
-    street: ["شارع / محور", "Street"],
-    port: ["ميناء", "Port"],
-    lost_site: ["موقع اندثر", "Lost site"],
-  }[lm.category] || [lm.category, lm.category];
+  const catLabel = CATEGORY_LABEL[lm.category] || [lm.category, lm.category];
 
   $("#sheet-body").innerHTML = `
     <div class="story-card">
@@ -382,7 +514,8 @@ function openStory(lm) {
       }
       <div class="meta">
         <div><b>${t("source")}:</b> ${pick(lm, "source_ref") || "—"}</div>
-        <div><b>${t("confidence")}:</b> ${est ? t("estimated") : t("high")} · ${lm.coordinates[1].toFixed(4)}, ${lm.coordinates[0].toFixed(4)}</div>
+        ${lm.anchor ? `<div><b>${t("anchor")}:</b> ${lm.anchor}</div>` : ""}
+        <div><b>${t("confidence")}:</b> ${est ? t("estimated") : t("high")} · ${lm.coordinates[1].toFixed(5)}, ${lm.coordinates[0].toFixed(5)}</div>
       </div>
       <div class="sheet-actions">
         ${lm.layer_id !== state.activeLayerId ? `<button class="btn" id="story-go">${t("go_layer")}</button>` : ""}
@@ -429,6 +562,7 @@ function visibleOverlays() {
 function selectEra(layerId, opts = {}) {
   state.activeLayerId = layerId;
   const layer = state.layers.find((l) => l.id === layerId);
+  buildLegend();
 
   // الطبقة النشطة تُظهر نفسها، والباقي يخفى (سلوك شريط العصور)
   visibleOverlays().forEach((l) => {
@@ -472,6 +606,7 @@ function applyOpacity() {
       const s = styleFor(d.kind);
       if (d.type === "fill") map.setPaintProperty(d.styleId, "fill-opacity", (s.fillOpacity ?? 0.14) * k);
       if (d.type === "line") map.setPaintProperty(d.styleId, "line-opacity", d.base * k);
+      if (d.type === "circle") map.setPaintProperty(d.styleId, "circle-opacity", k);
     });
 
   $("#opacity").disabled = !!isBase;
@@ -545,6 +680,7 @@ function buildLayerRows() {
       const row = document.createElement("div");
       row.className = "layer-row" + (l.is_base ? " locked" : "");
       row.dataset.layer = l.id;
+      const nPins = state.landmarks.filter((x) => x.layer_id === l.id).length;
 
       const sw = document.createElement("span");
       sw.className = "swatch";
@@ -557,6 +693,7 @@ function buildLayerRows() {
           ${sw.outerHTML}
           <span class="lr-name">${pick(l, "title")}</span>
           <span class="lr-year">${l.period_ar || l.period_en || (l.is_base ? (state.lang === "ar" ? "أساس" : "base") : "")}</span>
+          <span class="lr-count" title="${nPins} ${t("pins_count")}">${nPins} 📍</span>
           <span class="switch ${l.is_base ? "on" : ""}" data-switch="${l.id}"></span>
         </div>
         <p class="lr-sub">${l.is_base ? t("base_locked") : pick(l, "source_name")}</p>`;
@@ -592,7 +729,11 @@ function syncLayerRows() {
 function buildLegend() {
   const ul = $("#legend-list");
   ul.innerHTML = "";
-  Object.keys(KIND_LABEL).forEach((kind) => {
+  const layer = state.layers.find((l) => l.id === state.activeLayerId);
+  const present = layer && layer._overlay
+    ? Array.from(new Set(layer._overlay.features.map((f) => f.properties.kind)))
+    : [];
+  present.forEach((kind) => {
     const s = styleFor(kind);
     const li = document.createElement("li");
     const key = document.createElement("span");
@@ -619,33 +760,78 @@ function buildSourceNotes() {
   state.layers.forEach((l) => {
     const div = document.createElement("div");
     div.className = "src";
-    div.innerHTML = `<b>${pick(l, "title")}</b> — ${pick(l, "source_name") || ""}${
-      l.license_note ? `<br>${l.license_note}` : ""
-    }`;
+    div.innerHTML = `<b>${pick(l, "title")}</b> — ${pick(l, "source_name") || ""}${l.license_note ? `<br>${l.license_note}` : ""}`;
     box.appendChild(div);
   });
+
+  // المنهجية من داخل ملف الطبقة (provenance) + مقياس التحقق المحسوب
+  const mb = $("#method-body");
+  if (mb) {
+    const layer = state.layers.find((l) => l._overlay);
+    const prov = (layer && layer._overlay.provenance) || {};
+    const info = layer && layer._overlay.derivation_info;
+    let extra = "";
+    if (info && info.grid_rotation_deg != null) {
+      extra = `<br>${t("axis_note")} <b>${info.angle_between_axes_deg}°</b> · ${state.lang === "ar" ? "إمالة المحور" : "axis bearing"} <b>${info.grid_rotation_deg}°</b>.`;
+    }
+    mb.innerHTML = `${prov.method_ar || t("method_body")}<br><code>python3 scripts/build_layers.py</code>${extra}`;
+  }
+
+  // قائمة المراجع بروابط
+  const refsBox = $("#refs");
+  if (refsBox) {
+    refsBox.innerHTML = "";
+    const seen = new Set();
+    state.layers
+      .filter((l) => l._overlay)
+      .forEach((l) => ((l._overlay.provenance || {}).references || []).forEach((r) => {
+        if (seen.has(r.id)) return;
+        seen.add(r.id);
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = r.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = r.label_ar;
+        li.appendChild(a);
+        refsBox.appendChild(li);
+      }));
+  }
 }
 
 /* ---------------- الجولة (retention) ---------------- */
 
 function buildTour() {
-  const tour = state.tours[0];
   const strip = $("#tour-strip");
-  if (!tour) {
+  const tours = (state.tours || []).filter((t) => t && t.landmark_ids && t.landmark_ids.length);
+  if (!tours.length) {
     strip.hidden = true;
     return;
   }
-
-  const steps = tour.landmark_ids.map((id) => state.landmarks.find((l) => l.id === id)).filter(Boolean);
+  if (state.activeTour >= tours.length) state.activeTour = 0;
   strip.hidden = false;
-  const durLabel = state.lang === "ar" ? "دقيقة" : "min";
-  strip.innerHTML = `
-    <div class="tour-title">🚶 <b>${pick(tour, "title")}</b> <span>· ${tour.duration_min} ${durLabel} · ${
-      state.lang === "ar" ? "محطات" : "stops"
-    } ${steps.length}</span></div>
-    <div class="tour-steps"></div>`;
 
-  const wrap = strip.querySelector(".tour-steps");
+  const tabs = $("#tour-tabs");
+  tabs.innerHTML = "";
+  tours.forEach((tour, i) => {
+    const b = document.createElement("button");
+    b.className = "tour-tab" + (i === state.activeTour ? " active" : "");
+    b.innerHTML = `🚶 ${pick(tour, "title")}`;
+    b.addEventListener("click", () => {
+      state.activeTour = i;
+      buildTour();
+    });
+    tabs.appendChild(b);
+  });
+
+  const tour = tours[state.activeTour];
+  const steps = tour.landmark_ids.map((id) => state.landmarks.find((l) => l.id === id)).filter(Boolean);
+  const durLabel = state.lang === "ar" ? "دقيقة" : "min";
+  const stopLabel = state.lang === "ar" ? "محطات" : "stops";
+  $("#tour-title").innerHTML = `<b>${pick(tour, "title")}</b> <span>· ${tour.duration_min} ${durLabel} · ${stopLabel} ${steps.length}</span>`;
+
+  const wrap = $("#tour-steps");
+  wrap.innerHTML = "";
   steps.forEach((lm, i) => {
     const b = document.createElement("button");
     b.className = "tour-step" + (state.doneSteps.has(lm.id) ? " done" : "");
@@ -653,7 +839,7 @@ function buildTour() {
     b.innerHTML = `<i>${i + 1}</i> ${pick(lm, "name")}`;
     b.addEventListener("click", () => {
       state.doneSteps.add(lm.id);
-      $$(".tour-step").forEach((s) => s.classList.toggle("done", state.doneSteps.has(s.dataset.lm)));
+      $$(".tour-step").forEach((x) => x.classList.toggle("done", state.doneSteps.has(x.dataset.lm)));
       onPinClick(lm);
     });
     wrap.appendChild(b);

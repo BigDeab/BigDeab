@@ -1,11 +1,32 @@
 [
   {
-    "id": "downtown_through_time",
-    "title_ar": "جولة وسط البلد عبر الزمن",
-    "title_en": "Downtown Through Time",
-    "description_ar": "ثلاث محطات تمشي فيها من جسر هيبتاستاديوم البطلمي إلى كوم الدكة، ثم تصعد إلى محطة الرمل التي رسمت ملامح المدينة الحديثة. تُقرأ المحطات من طبقات مختلفة، فاستخدم شريط الزمن للتنقل بينها.",
-    "description_en": "Three stops from the Ptolemaic causeway to Kom el-Dikka, ending at Raml Station, which shaped the modern city. Stops live in different layers, so use the timeline bar to switch between them.",
+    "id": "canopic_axis_walk",
+    "title_ar": "امشِ في الشارع الكانوبي",
+    "title_en": "Walk the Canopic Way",
+    "description_ar": "تلاتة ونص كيلومتر على محور الشارع البطلمي، من الميناء القديم لحد حي راقوطيس: كل محطة على محور الشارع الممسوح أو العمودي عليه. المدة 60 دقيقة، والمشية كلها في وسط البلد.",
+    "description_en": "3.5 km along the surveyed Ptolemaic axis, from the old harbour to Rhakotis — every stop sits on the measured axis or its perpendicular.",
+    "duration_min": 60,
+    "layers": ["ptolemaic_300bc", "current"],
+    "landmark_ids": ["brucheion_mouseion", "caesareum", "nabi_daniel_axis", "kom_el_dikka", "serapeum"]
+  },
+  {
+    "id": "pharos_harbour",
+    "title_ar": "المنارة والميناء الغريق",
+    "title_en": "The Lighthouse and the Sunken Harbour",
+    "description_ar": "أربع محطات على طول الهيبتاستاديوم: مكان المنارة، الممر اللي عمل اليابسة، جزيرة القصر الغارقة، والقلعة اللي اتبنيت فوق الأثر. استخدم الطبقة البطلمية وشريط الشفافية عشان تشوف البحر كان فين.",
+    "description_en": "Four stops along the Heptastadion: the lighthouse site, the causeway that made new land, the sunken palace island, and the citadel built on the wonder.",
     "duration_min": 45,
-    "landmark_ids": ["heptastadion", "kom_el_dikka", "raml_station"]
+    "layers": ["ptolemaic_300bc", "current"],
+    "landmark_ids": ["pharos_site", "heptastadion", "antirhodos", "qaitbay"]
+  },
+  {
+    "id": "cosmopolitan_1915",
+    "title_ar": "إسكندرية 1863–1915: الترام والطوائف",
+    "title_en": "Alexandria 1863–1915: Trams & Communities",
+    "description_ar": "خمس محطات في قلب المدينة الحديثة: من محطة الرمل حيث بدأ الترام، لميدان محمد علي حيث نشأت بورصة القطن، للمحطة الكبرى، لشارع الطوائف، ولشوارع كفافيس.",
+    "description_en": "Five stops in the modern city: the tram's origin at Raml, the cotton Bourse at Place Mohamed Ali, the great station, the street of communities, and Cavafy's quarters.",
+    "duration_min": 50,
+    "layers": ["early_modern_1855_1915"],
+    "landmark_ids": ["raml_station", "place_mohamed_ali", "misr_station_rail", "communities_quarter", "cavafy"]
   }
 ]
