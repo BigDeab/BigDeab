@@ -44,15 +44,28 @@ CREATE TABLE IF NOT EXISTS landmarks (
     confidence      VARCHAR(20) NOT NULL DEFAULT 'high'
                     CHECK (confidence IN ('high','estimated')),   -- مهم للمصداقية الأثرية
     image_url       TEXT,
+    image_kind      VARCHAR(20) NOT NULL DEFAULT 'none'
+                    CHECK (image_kind IN ('none','photo','archive_photo','plan','ai_illustration')),
+    image_caption   TEXT,                               -- لازم يتعلن بوضوح: رسم ولا وثيقة
+    image_caption_en TEXT,
+    image_credit_ar TEXT,                               -- إسناد/تحذير الأمانة
+    image_credit_en TEXT,
     audio_url       TEXT,                               -- مسار صوتي (اشتراك لاحقاً)
+    audio_lang      VARCHAR(8),                         -- 'ar' / 'en'
+    audio_duration_s INT,                               -- المدة ظاهرة للمستخدم قبل التشغيل
+    audio_credit_ar TEXT,                               -- 'سرد تركيبي — ليس تسجيلًا بشريًا'
+    audio_credit_en TEXT,
     source_ref      TEXT,
     source_ref_en   TEXT,
     sort_hint       INT DEFAULT 1,
+    year_from       INT,                                -- نافذة صلاحية الدبوس (شريط الزمن المستمر)
+    year_to         INT,                                -- 2026 = لسه موجود
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS landmarks_geom_idx ON landmarks USING GIST (geom);
 CREATE INDEX IF NOT EXISTS landmarks_layer_idx ON landmarks (layer_id);
 CREATE INDEX IF NOT EXISTS landmarks_category_idx ON landmarks (category);
+CREATE INDEX IF NOT EXISTS landmarks_years_idx    ON landmarks (year_from, year_to);
 
 -- 2b) جدول المراجع (يغذّي قائمة «المصادر» في الواجهة)
 CREATE TABLE IF NOT EXISTS sources (
@@ -67,6 +80,7 @@ CREATE TABLE IF NOT EXISTS sources (
 CREATE TABLE IF NOT EXISTS layer_features (
     id              BIGSERIAL PRIMARY KEY,
     layer_id        VARCHAR(50) NOT NULL REFERENCES layers(id) ON DELETE CASCADE,
+    feature_key     VARCHAR(90),                        -- نفس الـ id في ملف الـ GeoJSON (تتبّع بين SQL والواجهة)
     kind            VARCHAR(40) NOT NULL,               -- 'coastline' | 'street_major' | 'grid_minor' …
     name_ar         VARCHAR(150),
     name_en         VARCHAR(150),
@@ -122,6 +136,47 @@ CREATE TABLE IF NOT EXISTS story_open_events (
 );
 CREATE INDEX IF NOT EXISTS story_open_idx ON story_open_events (opened_at DESC, landmark_id);
 
+-- 5) أحداث مؤرَّخة على خط الزمن (تغذّي علاماتها tick marks في الواجهة)
+CREATE TABLE IF NOT EXISTS events (
+    id              VARCHAR(60) PRIMARY KEY,
+    year            INT NOT NULL,                       -- −331 … 2026 (سالب = قبل الميلاد)
+    year_label_ar   VARCHAR(60),                        -- '٣٣١ ق.م'
+    title_ar        VARCHAR(200) NOT NULL,
+    title_en        VARCHAR(200),
+    kind            VARCHAR(30) NOT NULL DEFAULT 'event',   -- founding / destruction / built / opened
+    layer_id        VARCHAR(50) REFERENCES layers(id) ON DELETE SET NULL,
+    landmark_id     VARCHAR(60) REFERENCES landmarks(id) ON DELETE SET NULL,
+    source_ref      TEXT
+);
+CREATE INDEX IF NOT EXISTS events_year_idx ON events (year);
+
+-- 6) الخرائط التاريخية المصورة (georeferenced rasters)
+--    الأركان محفوظة كـ jsonb [[lon,lat]×4] لأن MapLibre image source بيطلبها كذلك؛
+--    status لازم يبقى 'calibrated' قبل ما الطبقة تظهر — مفيش حدود مخمّنة.
+CREATE TABLE IF NOT EXISTS historic_rasters (
+    id              VARCHAR(60) PRIMARY KEY,
+    layer_id        VARCHAR(50) NOT NULL REFERENCES layers(id) ON DELETE CASCADE,
+    title_ar        VARCHAR(200) NOT NULL,
+    title_en        VARCHAR(200),
+    image_file      TEXT NOT NULL,
+    year_from       INT,
+    year_to         INT,
+    default_opacity REAL NOT NULL DEFAULT 0.55,
+    confidence      VARCHAR(20) NOT NULL DEFAULT 'estimated'
+                    CHECK (confidence IN ('high','estimated')),
+    source_name_ar  TEXT,
+    license_note_ar TEXT,
+    calib_status    VARCHAR(20) NOT NULL DEFAULT 'uncalibrated'
+                    CHECK (calib_status IN ('uncalibrated','calibrated','rejected')),
+    corners         JSONB,                              -- [NW, NE, SE, SW]
+    rms_m           REAL,                               -- متوسط الباقي بالمتر — لازم يبقى ظاهر
+    scale_m_per_px  REAL,
+    rotation_deg    REAL,
+    control_points  JSONB,                              -- audit trail: بكسل ↔ إحداثي
+    calibrated_at   TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS historic_rasters_layer_idx ON historic_rasters (layer_id, calib_status);
+
 -- ---------- استعلامات جاهزة للواجهة ----------
 
 -- كل العناصر الصالحة في سنة معيّنة (أساس شريط الزمن الحقيقي بدل الطبقات الثابتة)
@@ -133,6 +188,29 @@ LANGUAGE sql STABLE AS $$
     FROM layer_features lf
    WHERE (lf.year_from IS NULL OR lf.year_from <= p_year)
      AND (lf.year_to   IS NULL OR lf.year_to   >= p_year);
+$$;
+
+-- دبابيس صالحة في سنة معيّنة (نفس عقد features_for_year)
+CREATE OR REPLACE FUNCTION pins_for_year(p_year INT)
+RETURNS TABLE (id VARCHAR, name_ar VARCHAR, category VARCHAR, confidence VARCHAR, geojson JSONB)
+LANGUAGE sql STABLE AS $$
+  SELECT l.id, l.name_ar, l.category, l.confidence,
+         ST_AsGeoJSON(l.geom::geometry)::jsonb
+    FROM landmarks l
+   WHERE (l.year_from IS NULL OR l.year_from <= p_year)
+     AND (l.year_to   IS NULL OR l.year_to   >= p_year);
+$$;
+
+-- المصورات الجاهزة للعرض في سنة معيّنة: المتعايرة بس، ولسه حاملة بواقيها
+CREATE OR REPLACE FUNCTION rasters_for_year(p_year INT)
+RETURNS TABLE (id VARCHAR, image_file TEXT, corners JSONB, rms_m REAL, opacity REAL)
+LANGUAGE sql STABLE AS $$
+  SELECT r.id, r.image_file, r.corners, r.rms_m, r.default_opacity
+    FROM historic_rasters r
+   WHERE r.calib_status = 'calibrated'
+     AND r.corners IS NOT NULL
+     AND (r.year_from IS NULL OR r.year_from <= p_year)
+     AND (r.year_to   IS NULL OR r.year_to   >= p_year);
 $$;
 
 -- دبابيس طبقة معيّنة داخل نطاق شاشة الخريطة

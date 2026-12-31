@@ -68,6 +68,18 @@
     <ul id="legend-list"></ul>
   </section>
 
+  <!-- لوحة القياس: قصة مفتوحة / قراءة كاملة / جولة مكتملة -->
+  <section class="metrics">
+    <h3 data-i18n="metrics">قياس الاحتفاظ</h3>
+    <div id="metrics-box"></div>
+  </section>
+
+  <!-- خرائط تاريخية ممسوحة (تحتاج معايرة قبل الاستخدام) -->
+  <section class="rasters">
+    <h3 data-i18n="rasters">خرائط تاريخية ممسوحة</h3>
+    <div id="raster-rows"></div>
+  </section>
+
   <!-- المنهجية: كيف بُنيت الطبقات -->
   <section class="method">
     <h3 data-i18n="method_title">منهجية الرسم</h3>
@@ -84,21 +96,57 @@
 
 <button id="panel-open" class="fab" aria-label="فتح لوحة الطبقات">☰</button>
 
-<!-- شريط الزمن: التبديل بين الطبقات الثلاث -->
+<!-- شريط الزمن: سنة متصلة + تقطيع زمني حقيقي للعناصر -->
 <nav class="timeline" aria-label="شريط الزمن">
   <div class="timeline-head">
     <span id="era-year" class="era-year">اليوم</span>
     <span id="era-title" class="era-title">الخريطة المرجعية الحالية</span>
+    <button id="era-prev" class="era-nav" aria-label="السنة السابقة">‹</button>
+    <button id="era-next" class="era-nav" aria-label="السنة التالية">›</button>
+    <span id="era-count" class="era-count" title="عدد العناصر الظاهرة في هذه السنة"></span>
   </div>
-  <input type="range" id="timeline" min="0" max="2" step="1" value="2" aria-label="التبديل بين العصور" />
+  <div class="tl-track">
+    <div class="tl-ticks" id="tl-ticks"></div>
+    <input type="range" id="timeline" min="-330" max="2026" step="1" value="-330" aria-label="اختر سنة" />
+  </div>
   <div class="timeline-stops" id="timeline-stops"></div>
 </nav>
 
 <!-- شريط الجولة (retention) -->
+<!-- معايرة الخريطة التاريخية: نقاط تحكم بكسل ↔ إحداثي ممسوح -->
+<div class="calib-backdrop" id="calib-backdrop" hidden></div>
+<section class="calib" id="calib" role="dialog" aria-modal="false" hidden>
+  <header class="calib-head">
+    <div>
+      <h3 data-i18n="calib_title">معايرة الخريطة التاريخية</h3>
+      <p class="calib-sub" id="calib-sub"></p>
+    </div>
+    <button class="icon-btn" id="calib-close" aria-label="إغلاق">×</button>
+  </header>
+  <div class="calib-body">
+    <div class="calib-img" id="calib-img"></div>
+    <div class="calib-side">
+      <p class="calib-help" data-i18n="calib_help"></p>
+      <label class="calib-pick">
+        <span data-i18n="calib_point">النقطة المرجعية (إحداثي ممسوح)</span>
+        <select id="calib-select"></select>
+      </label>
+      <ol class="calib-list" id="calib-list"></ol>
+      <div class="calib-fit" id="calib-fit"></div>
+      <div class="sheet-actions">
+        <button class="btn" id="calib-apply" disabled data-i18n="calib_apply">طبّق المعايرة</button>
+        <button class="btn ghost" id="calib-reset" data-i18n="calib_reset">صفر النقاط</button>
+        <button class="btn ghost" id="calib-export" data-i18n="calib_export">تصدير JSON</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="tour-strip" id="tour-strip" hidden>
   <div class="tour-tabs" id="tour-tabs"></div>
   <div class="tour-title" id="tour-title"></div>
   <div class="tour-steps" id="tour-steps"></div>
+  <div class="tour-resume" id="tour-resume" hidden></div>
 </div>
 
 <!-- ورقة القصة عند الضغط على الدبوس -->
@@ -116,6 +164,8 @@
 </noscript>
 
 <script src="vendor/maplibre-gl.js"></script>
+<script src="assets/raster.js"></script>
+<script src="assets/analytics.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

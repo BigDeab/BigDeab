@@ -677,7 +677,7 @@
     "source_ref": "IEASM / F. Goddio, مسح Portus Magnus و Antirhodos من 1992 (سونار + bathymetry)، منطقة بحث ≈ 400 هكتار",
     "ref_id": "goddio",
     "year_from": -300,
-    "year_to": 400,
+    "year_to": 700,
     "layer": "ptolemaic_300bc"
    },
    "geometry": {
@@ -841,7 +841,7 @@
     "source_ref": "IEASM / F. Goddio, مسح Portus Magnus و Antirhodos من 1992 (سونار + bathymetry)، منطقة بحث ≈ 400 هكتار",
     "ref_id": "goddio",
     "year_from": -300,
-    "year_to": 400,
+    "year_to": 700,
     "layer": "ptolemaic_300bc"
    },
    "geometry": {

@@ -85,7 +85,7 @@
     "source_ref": "BNF — Alexandria 1800–1917 (سكان/أسوار/ردميات)",
     "ref_id": "bnf_city",
     "year_from": 1855,
-    "year_to": 1855,
+    "year_to": 1915,
     "layer": "early_modern_1855_1915"
    },
    "geometry": {
@@ -142,7 +142,7 @@
     "anchored_on": "wardiyan … san_stefano (راجع anchors.json)",
     "source_ref": "BNF — Alexandria 1800–1917 (سكان/أسوار/ردميات)",
     "ref_id": "bnf_city",
-    "year_from": 1915,
+    "year_from": 1890,
     "year_to": 1915,
     "layer": "early_modern_1855_1915"
    },
@@ -519,7 +519,7 @@
     "source_ref": "New World Encyclopedia · BNF",
     "ref_id": "bnf_city",
     "year_from": 1856,
-    "year_to": 1856,
+    "year_to": 1915,
     "point": true,
     "layer": "early_modern_1855_1915"
    },

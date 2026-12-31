@@ -1,2 +1,12 @@
 node_modules/
 package-lock.json
+
+# صور بحث الويب: حقوقها تجارية (Getty/Adobe) — للمرجعية المحلية فقط، ممنوع دخولها المستودع
+image-search/
+
+# مصورة اختبار للخريطة التاريخية: مسحة تجارية منخفضة الدقة — بديل المرخّصة لازم يتحط قبل النشر
+assets/maps/*_scale*.jpg
+check_fit.png
+ruler_*.png
+crop_*.png
+scripts/__pycache__/

@@ -598,3 +598,146 @@ details.full p { font-size: 13.5px; line-height: 1.9; color: var(--ink-2); margi
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- شريط الزمن المتصل ---------- */
+.tl-track { position: relative; padding-top: 14px; }
+.tl-ticks { position: absolute; inset: 0 0 auto 0; height: 14px; pointer-events: none; }
+.tl-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 1px solid rgba(23,34,44,.45);
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.tl-tick span {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 600 9px var(--font);
+  color: var(--ink-2);
+  background: rgba(255,255,255,.9);
+  border-radius: 6px;
+  padding: 1px 4px;
+  opacity: 0;
+  transition: opacity .12s ease;
+  pointer-events: none;
+}
+.tl-tick:hover { background: var(--accent); border-color: var(--accent); }
+.tl-tick:hover span, .tl-tick.at span { opacity: 1; }
+.tl-tick.at { background: var(--accent); border-color: var(--accent-ink); width: 10px; height: 10px; box-shadow: 0 0 0 3px rgba(168,69,42,.18); }
+.era-nav {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font: 700 14px/1 var(--font);
+  cursor: pointer;
+  padding: 0;
+}
+.era-nav:hover { border-color: var(--accent); color: var(--accent-ink); }
+.era-count {
+  margin-inline-start: auto;
+  font: 700 10px var(--font);
+  color: var(--ink-2);
+  background: rgba(23,34,44,.06);
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+
+/* ---------- لوحة القياس ---------- */
+.metrics { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.metrics h3 { margin-bottom: 4px; }
+.m-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; padding: 2px 0; color: var(--ink-2); }
+.m-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.m-bar { height: 4px; background: rgba(23,34,44,.08); border-radius: 999px; overflow: hidden; margin: 6px 0 2px; }
+.m-bar i { display: block; height: 100%; background: var(--accent); }
+.m-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.m-note { font-size: 10px; color: var(--ink-2); opacity: .85; margin-top: 6px; line-height: 1.6; }
+
+/* ---------- طبقة الخريطة التاريخية + الصوت ---------- */
+.raster-row .lr-sub em { font-style: normal; color: var(--accent-ink); }
+.audio-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 999px; padding: 5px 11px; font: 600 11.5px var(--font); cursor: pointer;
+}
+.audio-btn:hover { border-color: var(--accent); }
+.audio-btn.playing { background: var(--accent); color: #fff; border-color: var(--accent); }
+.sheet-media { margin: 8px 0 2px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.sheet-media img { display: block; width: 100%; height: auto; }
+.sheet-media figcaption { font-size: 10px; color: var(--ink-2); padding: 5px 8px; background: #faf9f7; line-height: 1.5; }
+.sheet-media .media-warn { display: block; margin-top: 3px; color: #a4482f; font-weight: 600; }
+.sheet-audio { margin: 8px 0 2px; }
+.audio-note { font-size: 10px; color: var(--ink-2); margin: 4px 0 0; line-height: 1.5; }
+.audio-btn .ab-icon { font-size: 9px; margin-inline-end: 4px; }
+
+/* ---------- طبقات المصورات التاريخية ---------- */
+.rasters { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.raster-row { border: 1px solid var(--line); border-radius: 12px; padding: 7px 9px; margin-top: 7px; background: #fff; }
+.raster-row.pending { background: #fffdf7; border-style: dashed; }
+.raster-row .swatch.raster { background: repeating-linear-gradient(45deg, #b9a07c, #b9a07c 3px, #e6d9c4 3px, #e6d9c4 6px); }
+.raster-btns { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.mini-btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* ---------- نافذة المعايرة ---------- */
+.calib-backdrop { position: fixed; inset: 0; background: rgba(20, 28, 36, 0.28); z-index: 29; }
+.calib {
+  position: fixed;
+  z-index: 31;
+  inset: 6vh 50% auto 50%;
+  transform: translateX(-50%);
+  width: min(940px, calc(100vw - 20px));
+  max-height: 88vh;
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 -2px 34px rgba(20, 28, 36, 0.22);
+  padding: 12px 14px 16px;
+}
+.calib-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.calib-sub { font-size: 11px; color: var(--ink-2); margin: 2px 0 0; }
+.calib-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(230px, 1fr); gap: 12px; margin-top: 10px; }
+.calib-img { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: auto; max-height: 62vh; background: #f3efe8; cursor: crosshair; }
+.calib-image { display: block; width: 100%; height: auto; }
+.calib-mark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font: 700 10px/18px var(--font);
+  text-align: center;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+}
+.calib-help { font-size: 11px; line-height: 1.7; color: var(--ink-2); margin: 0 0 8px; }
+.calib-pick { display: block; font-size: 11px; color: var(--ink-2); }
+.calib-pick select { width: 100%; margin-top: 4px; font: 500 12px var(--font); padding: 6px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.calib-list { margin: 8px 0; padding-inline-start: 18px; font-size: 11px; color: var(--ink-2); }
+.calib-list li { margin-bottom: 4px; }
+.calib-list b { color: var(--ink); }
+.calib-list code { font-size: 10px; background: rgba(23,34,44,.06); padding: 1px 4px; border-radius: 4px; }
+.calib-list em { font-style: normal; color: var(--accent-ink); }
+.calib-fit { border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 6px; }
+.m-note.warn { color: #a4482f; }
+@media (max-width: 780px) {
+  .calib-body { grid-template-columns: 1fr; }
+  .calib-img { max-height: 42vh; }
+}
+
+.calib-missing { padding: 22px 16px; font-size: 12px; color: var(--ink-2); }
+.calib-missing b { display: block; color: var(--ink); margin-bottom: 6px; }
+.calib-missing code { display: block; margin-top: 8px; font-size: 10px; background: rgba(23,34,44,.06); padding: 4px 6px; border-radius: 6px; }

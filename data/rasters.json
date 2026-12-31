@@ -1,0 +1,33 @@
+[
+  {
+    "id": "baedeker_1911_plan",
+    "layer_id": "early_modern_1855_1915",
+    "title_ar": "مخطط إسكندرية 1911 (1:18.000)",
+    "title_en": "Baedeker plan of Alexandria 1911 (1:18,000)",
+    "image_file": "assets/maps/alexandrie_1911_scale18000.jpg",
+    "year_from": 1911,
+    "year_to": 1911,
+    "default_opacity": 0.55,
+    "confidence": "estimated",
+    "source_name_ar": "مخطط بايديكر المطبوع لاكسندرية (Wagner & Debes, Leipzig) — نسخة مسح ضوئي منخفضة الدقة للاختبار",
+    "source_name_en": "Baedeker printed plan of Alexandrie (Wagner & Debes, Leipzig) — low-res test scan",
+    "license_note_ar": "الأصل منشور سنة 1911 (ملك عام). النسخة الرقمية المستخدمة هنا صورة تجارية منخفضة الدقة للاختصاص المحلي فقط: استبدلها بمسحة أرشيفية عالية الدقة (مرصد العمران / David Rumsey / BnF Gallica) قبل أي نشر.",
+    "license_note_en": "The 1911 original is public domain. The digital copy here is a low-resolution commercial thumbnail used only for local testing: replace it with a high-resolution archival scan before publishing.",
+    "file_in_repo": false,
+    "acquire_ar": "المسحة المستخدمة محلياً باسم assets/maps/alexandrie_1911_scale18000.jpg مستثناة من المستودع (نسخة تجارية). للاستبدال بمرخّص: David Rumsey — Atlas of Egypt Sheet 21 Alexandria 1915 1:50,000، أو BnF Gallica، أو مسحة IEASM للميناء الشرقي.",
+    "note_ar": "لما الطبقة دي تتعاير، بتتحط تحت عناصر 1855–1915 كمصدر بصري للشارع والمربع العمراني.",
+    "note_en": "Once calibrated, this sits under the 1855–1915 features as the visual source for streets and blocks.",
+    "calibration": {
+      "status": "uncalibrated",
+      "pixel_size": [1000, 724],
+      "reference": "الأصل الجغرافي بيتحل من نقاط تحكم (بكسل ↔ خط/عرض) بنفس طريقة scripts/georeference.py",
+      "min_points": 3,
+      "points": [],
+      "corners": null,
+      "rms_m": null,
+      "scale_m_per_px": null,
+      "rotation_deg": null,
+      "calibrated_at": null
+    }
+  }
+]

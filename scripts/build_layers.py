@@ -302,7 +302,7 @@ def build_ptolemaic(A) -> dict:
         confidence="high",
         method="نطاق مسح غواص/سونار منشور (IEASM) — حدود مضبوطة على مرتكزات MMS",
         anchored_on="qaitbay_citadel, bibliotheca, caesareum_approx",
-        source_ref=hb["source_ref"], ref_id="goddio", year_from=-300, year_to=400))
+        source_ref=hb["source_ref"], ref_id="goddio", year_from=-300, year_to=700))
 
     feats.append(feat(
         "island", ring(circle_poly([31.2118, 29.8790], fr, 950, squash=0.42, bearing_deg=65)),
@@ -326,7 +326,7 @@ def build_ptolemaic(A) -> dict:
                 "about 5 m below the surface. Position here is approximate.",
         confidence="estimated", method="موضع من خرائط النشر الخاصة بـ IEASM — تقديري",
         anchored_on="harbour_basin", source_ref=hb["source_ref"], ref_id="goddio",
-        year_from=-300, year_to=400))
+        year_from=-300, year_to=700))
 
     # ---- الهيبتاستاديوم ----
     hp = A["heptastadion"]
@@ -430,7 +430,7 @@ def build_early_modern(A) -> dict:
                 "around Place des Consuls, behind the Tulunid wall.",
         confidence="estimated", method="مضلّع عبر مرتكزات الأحياء الممسوحة + وصف المصدر",
         anchored_on="qaitbay_citadel, anfushi_school, ras_el_tin, tabiya_salih, qabbari, mansheya_sq",
-        source_ref=src_bnf, ref_id="bnf_city", year_from=1855, year_to=1855))
+        source_ref=src_bnf, ref_id="bnf_city", year_from=1855, year_to=1915))
 
     # ---- نطاق 1915 ----
     c1915 = [P("wardiyan"), P("qabbari"), P("tabiya_salih"), P("anfushi_school"), P("qaitbay_citadel"),
@@ -448,7 +448,7 @@ def build_early_modern(A) -> dict:
                 "towards the Cairo station and Rosetta gate; the 1890 municipality reclaimed land for the Corniche.",
         confidence="estimated", method="مضلّع عبر مرتكزات أحياء/محطات ممسوحة (14 مرتكزاً)",
         anchored_on="wardiyan … san_stefano (راجع anchors.json)", source_ref=src_bnf,
-        ref_id="bnf_city", year_from=1915, year_to=1915))
+        ref_id="bnf_city", year_from=1890, year_to=1915))
 
     # ---- منطقة حريق 1882 ----
     feats.append(feat(
@@ -521,7 +521,7 @@ def build_early_modern(A) -> dict:
                 "building is later, so the event is pinned at the surveyed station node.",
         confidence="high", method="نقطة محطة ممسوحة (node 1125997846, Q958574)",
         anchored_on="misr_station", source_ref="New World Encyclopedia · BNF", ref_id="bnf_city",
-        year_from=1856, year_to=1856, props={"point": True}))
+        year_from=1856, year_to=1915, props={"point": True}))
 
     # ---- الكورنيش: خط ساحل 1915 مقابل خط ساحل 1855 ----
     quay = L("anfushi_school", "bibliotheca", "caesareum_approx", "raml_station_sq", "shallalat_gardens")

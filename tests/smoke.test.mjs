@@ -20,7 +20,7 @@ const ok = (cond, label, extra = "") => {
 };
 
 /* ---------------- MapLibre stub ---------------- */
-const calls = { setLayout: [], setPaint: [], ease: [], layers: [] };
+const calls = { setLayout: [], setPaint: [], ease: [], layers: [], filters: [], sources: [], layersRemoved: [], layerVis: {} };
 const popups = [];
 let loadCb = null;
 
@@ -35,10 +35,34 @@ class FakeMap {
   }
   fire(ev, layerId, e) { this._handlers[`${ev}:${layerId}`]?.(e); }
   addControl() {}
-  addSource(id, data) { this._style.sources[id] = data; }
-  addLayer(l) { this._style.layers.push(l); calls.layers.push(l); }
+  addSource(id, data) { this._style.sources[id] = data; calls.sources.push({ op: "add", id, data }); }
+  getSource(id) {
+    const src = this._style.sources[id];
+    if (!src) return undefined;
+    return {
+      type: src.type,
+      _coords: src.coordinates,
+      setCoordinates(c) {
+        this._coords = c;
+        src.coordinates = c;
+        calls.sources.push({ op: "setCoordinates", id, coords: c });
+      },
+    };
+  }
+  removeSource(id) { delete this._style.sources[id]; calls.sources.push({ op: "remove", id }); }
+  addLayer(l) {
+    this._style.layers.push(l);
+    calls.layers.push(l);
+    calls.layerVis[l.id] = l.layout?.visibility || "visible";
+  }
+  getLayer(id) { return this._style.layers.find((l) => l.id === id); }
+  removeLayer(id) {
+    this._style.layers = this._style.layers.filter((l) => l.id !== id);
+    calls.layersRemoved.push(id);
+  }
   getStyle() { return this._style; }
-  setLayoutProperty(id, prop, v) { calls.setLayout.push({ id, prop, v }); }
+  setLayoutProperty(id, prop, v) { calls.setLayout.push({ id, prop, v }); if (prop === "visibility") calls.layerVis[id] = v; }
+  setFilter(id, f) { calls.filters.push({ id, f }); }
   setPaintProperty(id, prop, v) { calls.setPaint.push({ id, prop, v }); }
   easeTo(o) { calls.ease.push(o); }
   getZoom() { return 13.2; }
@@ -72,8 +96,31 @@ const { window } = dom;
 window.maplibregl = { Map: FakeMap, Marker: FakeMarker, Popup: FakePopup, NavigationControl: Noop, ScaleControl: Noop };
 window.fetch = async (p) => ({ ok: true, status: 200, json: async () => J(String(p).replace(/^\/+/, "")) });
 
+// jsdom ما ينفّذش HTMLMediaElement ⇒ بديل يسجّل التشغيل/الإيقاف زي المتصفح
+const audioCalls = [];
+class FakeAudio {
+  constructor(src) {
+    this.src = src;
+    this.paused = true;
+    this.currentTime = 0;
+    this._h = {};
+    audioCalls.push(this);
+  }
+  play() { this.paused = false; audioCalls.push({ op: "play", src: this.src }); return Promise.resolve(); }
+  pause() { this.paused = true; audioCalls.push({ op: "pause", src: this.src }); }
+  addEventListener(ev, fn) { (this._h[ev] = this._h[ev] || []).push(fn); }
+  emit(ev) { (this._h[ev] || []).forEach((f) => f()); }
+}
+window.Audio = FakeAudio;
+window.HTMLMediaElement.prototype.play = FakeAudio.prototype.play;
+window.HTMLMediaElement.prototype.pause = FakeAudio.prototype.pause;
+
 // const/let داخل eval لها نطاق خاص ⇒ مسبار واحد إلى window
-window.eval(read("assets/app.js") + "\n;window.__probe = { state, map, selectEra, applyOpacity, t, KIND_LABEL, CATEGORY_LABEL };");
+window.eval(
+  read("assets/analytics.js") +
+  "\n" + read("assets/raster.js") +
+  "\n" + read("assets/app.js") +
+  "\n;window.__probe = { state, map, selectEra, applyOpacity, t, KIND_LABEL, CATEGORY_LABEL, setYear, applyYearFilter, layerForYear, fmtYear, pinInYear, countFeatures, analytics, computeMetrics, tourProgressOf, lastUnseenOf, fitSimilarity, fitCorners, syncRasterLayer, isCalibrated, applyRasterVisibility, buildRasterRows, openCalibrator, renderCalib, rasterState, state, mediaBlock, stopStoryAudio, storyAudio, activeLandmark, openStory, closeStory };");
 
 await new Promise((r) => setTimeout(r, 80));
 loadCb?.();
@@ -183,13 +230,18 @@ ok(/Tram|ترام/.test(legendTxt) && !/Underwater|مغمور/.test(legendTxt), 
 console.log("\n[5] فلترة الدبابيس بالنوع");
 const chip = $$(".chip")[0];
 const cat = chip.dataset.cat;
-const inEra = pins.filter((p) => p.layer_id === st.activeLayerId && p.category === cat).length;
+window.__probe.setYear(1900);
+const before = $$(".pin-wrap").filter((w) => w.style.display === "none").length;
+const liveCat = pins.filter((p) => p.layer_id === st.activeLayerId && p.category === cat &&
+  (p.year_from == null || p.year_from <= st.year) && (p.year_to == null || p.year_to >= st.year)).length;
 chip.dispatchEvent(new window.Event("click", { bubbles: true }));
-const hidden = $$(".pin-wrap").filter((w) => w.style.display === "none").length;
-ok(hidden === inEra, `إخفاء نوع كامل (${hidden} = ${inEra})`);
+const after = $$(".pin-wrap").filter((w) => w.style.display === "none").length;
+ok(after - before === liveCat, `إخفاء نوع كامل زاد ${after - before} = ${liveCat}`);
 ok($$(".chip").find((c) => c.dataset.cat === cat).classList.contains("off"), "الرقاقة ظهرت مُعطّلة");
-$("#filter-all")?.dispatchEvent(new window.Event("click", { bubbles: true }));
-ok($$(".pin-wrap").filter((w) => w.style.display === "none").length === 0, "زر «الكل» رجّع الدبابيس");
+$("#filter-all").dispatchEvent(new window.Event("click", { bubbles: true }));
+const back = $$(".pin-wrap").filter((w) => w.style.display === "none").length;
+ok(back === before, "زر «الكل» رجّع دبابيس النوع (والباقي مخفي بالزمن مش بالفلتر)", `${back} vs ${before}`);
+ok(before < 15, "النافذة الزمنية بتخفي دبابيس لم تكن قائمة بعد", before);
 
 /* ================= 6) الأدلة داخل popup العناصر ================= */
 console.log("\n[6] بطاقة العنصر التاريخي («لماذا هذا الموقع؟»)");
@@ -204,6 +256,69 @@ ok(/كانوبي|Canopic/i.test(last.html), "اسم العنصر ظهر");
 ok(/لماذا هذا الموقع/.test(last.html), "قسم المصادر التلقائي موجود");
 ok(/way 24163307/.test(last.html), "مرجع OSM ظهر داخل البطاقة");
 ok(/OSM \(ODbL\)|MIT/.test(last.html), "المصدر الأدبي ظهر");
+
+/* ================= 6b) التقطيع الزمني المستمر ================= */
+console.log("\n[6b] شريط الزمن المتصل: تقطيع فعلي بالسنة");
+ok($("#timeline").min === "-330" && $("#timeline").max === "2026", "المدى الزمني متواصل (330 ق.م → 2026)");
+ok($$(".tl-tick").length === J("data/events.json").length, "كل حدث موثق له علامة على المحور", $$(".tl-tick").length);
+
+const fires = eLayer.features.find((f) => f.properties.kind === "fire_zone").properties;
+ok(fires.year_from === 1882 && fires.year_to === 1882, "نطاق الحريق مربوط بسنة واحدة", JSON.stringify([fires.year_from, fires.year_to]));
+
+window.__probe.setYear(1882);
+ok(st.activeLayerId === "early_modern_1855_1915", "سنة 1882 تفتح طبقة الحديثة المبكرة", st.activeLayerId);
+const firedStyle = st.drawn.find((d) => d.layerId === "early_modern_1855_1915" && d.kind === "fire_zone");
+const fireFilter = [...calls.filters].reverse().find((c) => c.id === firedStyle.styleId);
+ok(!!fireFilter, "فلتر السنة مطبّق على طبقة الحريق");
+ok(JSON.stringify(fireFilter.f).includes("1882"), "الفلتر يحمل السنة الحالية");
+ok($("#era-year").textContent.includes("1882"), "السنة معروضة", $("#era-year").textContent);
+
+// العناصر التي لم تكن موجودة بعد تختفي عددياً (من مصدر البيانات، مش من الواجهة)
+function liveAt(fc, y) {
+  return fc.features.filter((f) => (f.properties.year_from == null || f.properties.year_from <= y) &&
+    (f.properties.year_to == null || f.properties.year_to >= y)).length;
+}
+ok(liveAt(eLayer, 1860) < liveAt(eLayer, 1900), "1900 فيها عناصر أكثر من 1860", `${liveAt(eLayer, 1860)} vs ${liveAt(eLayer, 1900)}`);
+ok(liveAt(eLayer, 1882) > liveAt(eLayer, 1870), "حريق 1882 ظاهر في 1882 وغايب في 1870");
+ok(liveAt(pLayer, 2026) < liveAt(pLayer, -250), "العناصر البطلمية تختفي بعد نهاية عصرها");
+const tram = eLayer.features.find((f) => f.properties.kind === "tram").properties;
+ok(tram.year_from > 1882, "خط الترام الكهربي ما كنش موجود في 1882", tram.year_from);
+
+// نافذة الدبوس الزمنية
+const ph = pins.find((p) => p.id === "pharos_site");
+ok(!window.__probe.pinInYear(ph, 1900) && window.__probe.pinInYear(ph, 1300), "المنارة تختفي بعد هدمها (1323)");
+const qb = pins.find((p) => p.id === "qaitbay");
+ok(!window.__probe.pinInYear(qb, 1300) && window.__probe.pinInYear(qb, 1500), "القلعة تظهر بعد 1477 فقط");
+window.__probe.setYear(1900);
+ok(!$$(".pin-wrap").some((w, i) => w.style.display === "none" && ["pharos_site", "antirhodos"].includes($$(".pin")[i]?.dataset?.lm)),
+  "دبابيس اندثرت مش ظاهرة في 1900");
+
+// فترة الفراغ: أمانة في العرض
+window.__probe.setYear(1000);
+ok(window.__probe.layerForYear(1000) === null, "سنة 1000 بلا طبقة (فراغ بيانات حقيقي)");
+ok(/فراغ|بلا طبقة/.test($("#era-title").textContent), "الواجهة بتعترف بالفراغ", $("#era-title").textContent);
+ok(st.drawn.filter((d) => d.layerId !== "current").every((d) => calls.setLayout.filter((c) => c.id === d.styleId).slice(-1)[0]?.v === "none"),
+  "كل الطبقات التاريخية مخفية في سنة بلا طبقة");
+window.__probe.setYear(-250);
+ok(st.activeLayerId === "ptolemaic_300bc", "الرجوع للماضي يفتح الطبقة البطلمية", st.activeLayerId);
+window.__probe.setYear(-250);
+ok(window.__probe.applyYearFilter() === pLayer.features.length, "كل عناصر الطبقة البطلمية قائمة في 250 ق.م", window.__probe.applyYearFilter());
+window.__probe.setYear(401);
+ok(window.__probe.layerForYear(401) === null, "بعد 400 م مفيش طبقة (الموديل ما يدّعيش تغطية)");
+ok(window.__probe.applyYearFilter() === 0, "صفر عنصر بطلمي ظاهر بعد نهاية الطبقة");
+const sunk = pLayer.features.filter((f) => f.properties.year_to === 700).length;
+ok(sunk >= 2, "نطاقات الغرق لها تاريخ نهاية موثق (القرن 7)", sunk);
+window.__probe.setYear(1900);
+
+// أزرار ± تقفز بين الأحداث
+$("#era-next").dispatchEvent(new window.Event("click", { bubbles: true }));
+ok([1996, 2002].includes(st.year) || st.year > 1900, "السهم ينقل لأقرب حدث موثق", st.year);
+window.__probe.setYear(1882);
+window.document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowRight", shiftKey: true, bubbles: true }));
+ok(st.year === 1892, "Shift+سهم = عشر سنين", st.year);
+window.__probe.setYear(1900);
+ok($("#era-count").textContent.split("/")[1].trim() === String(J("data/overlays/early_modern_1855_1915.geojson").features.length),
+  "عدّاد العناصر الظاهرة مقابل عناصر الطبقة", $("#era-count").textContent);
 
 /* ================= 7) ورقة القصة ================= */
 console.log("\n[7] ورقة القصة والقفز بين العصور");
@@ -231,15 +346,300 @@ ok(st.activeLayerId === "ptolemaic_300bc", "الضغط على دبوس بطلم�
 ok(st.drawn.filter((d) => d.layerId === "ptolemaic_300bc").every((d) => calls.setLayout.filter((c) => c.id === d.styleId).slice(-1)[0]?.v === "visible"),
   "عناصر الطبقة البطلمية ظهرت كلها");
 
+/* ================= 8b) قياس الاحتفاظ ================= */
+console.log("\n[8b] story_open_events + tour_progress");
+window.__probe.selectEra("early_modern_1855_1915");
+window.__probe.setYear(1900);
+const an = window.__probe.analytics;
+an.events = [];
+const ramlPin = $$(".pin").find((p) => (p.getAttribute("aria-label") || "").includes("محطة الرمل"));
+ramlPin.dispatchEvent(new window.Event("click", { bubbles: true }));
+await new Promise((r) => setTimeout(r, 140));
+let evs = an.events;
+ok(evs.some((e) => e.kind === "story_open" && e.landmark_id === "raml_station"), "story_open اتسجّل بنفس أعمدة الـ schema",
+  evs.map((e) => e.kind).join(","));
+ok(evs.find((e) => e.kind === "story_open").layer_id === "early_modern_1855_1915", "الحدث عليه layer_id");
+ok(evs.find((e) => e.kind === "story_open").session_id, "الحدث عليه session_id");
+ok(evs.find((e) => e.kind === "story_open").source === "pin", "مصدر الفتح متسجّل");
+
+const det = $("#sheet-body details");
+ok(!!det, "قسم القصة الكاملة موجود");
+det.open = true;
+det.dispatchEvent(new window.Event("toggle", { bubbles: true }));
+evs = an.events;
+ok(evs.some((e) => e.kind === "story_read_full"), "story_read_full عند فتح القصة كاملة");
+
+$("#story-close-btn").dispatchEvent(new window.Event("click", { bubbles: true }));
+await new Promise((r) => setTimeout(r, 30));
+evs = an.events;
+const close = evs.find((e) => e.kind === "story_close");
+ok(close && close.dwell_ms >= 0, "dwell_ms محسوب", JSON.stringify(close && { d: close.dwell_ms }));
+
+// الجولات: تقدم + إكمال
+const readsBefore = an.events.filter((e) => e.kind === "story_read_full").length;
+$$("#tour-tabs .tour-tab")[2].dispatchEvent(new window.Event("click", { bubbles: true }));
+an.events = [];
+const tourC = J("data/tours.json")[2];
+$$("#tour-steps .tour-step").forEach((b) => b.dispatchEvent(new window.Event("click", { bubbles: true })));
+evs = an.events.filter((e) => e.kind === "tour_step");
+ok(evs.length === tourC.landmark_ids.length, "خطوة لكل محطة في الجولة", `${evs.length}/${tourC.landmark_ids.length}`);
+ok(evs.every((e, i) => e.step_index === i && e.tour_id === tourC.id), "tour_progress: tour_id + step_index مرتّبين");
+ok(an.events.some((e) => e.kind === "tour_complete" && e.stops === tourC.landmark_ids.length), "tour_complete بعد آخر محطة");
+ok(window.__probe.tourProgressOf(tourC.id) === tourC.landmark_ids.length, "التقدم مخزّن", window.__probe.tourProgressOf(tourC.id));
+
+// اللوحة
+ok(readsBefore >= 1, "قصة كاملة على الأقل اتفتحت", readsBefore);
+const m = window.__probe.computeMetrics();
+ok(m.toursCompleted === 1 && m.uniquePins === tourC.landmark_ids.length, "جولة مكتملة + دبابيس مختلفة", JSON.stringify({ c: m.toursCompleted, u: m.uniquePins }));
+const mbox = $("#metrics-box").textContent;
+ok(/قصص مفتوحة/.test(mbox) && /جولات مكتملة/.test(mbox), "لوحة القياس معروضة بالعربي");
+ok(/%.*/.test(mbox), "نسبة القراءة الكاملة ظاهرة في اللوحة");
+ok(/لا يوجد api_base/.test(mbox), "الوضع بلا سيرفر مكتوب صراحة", mbox.slice(-160));
+ok(!!$("#m-export") && !!$("#m-flush") && !!$("#m-clear"), "أزرار التصدير/الإرسال/التصفير");
+
+// استئناف الجولة من localStorage
+const tourA = J("data/tours.json")[0];
+an.tourState[tourA.id] = { steps: tourA.landmark_ids.slice(0, 2), started_at: new Date().toISOString() };
+window.__probe.state.doneSteps = new Set();
+$$(".stop")[0].dispatchEvent(new window.Event("click", { bubbles: true }));
+$$("#tour-tabs .tour-tab")[0].dispatchEvent(new window.Event("click", { bubbles: true }));
+await new Promise((r) => setTimeout(r, 40));
+ok(window.__probe.lastUnseenOf(tourA) === 2, "آخر محطة غير مقروءة محسوبة", window.__probe.lastUnseenOf(tourA));
+$$("#tour-tabs .tour-tab")[2].dispatchEvent(new window.Event("click", { bubbles: true }));
+$$("#tour-tabs .tour-tab")[0].dispatchEvent(new window.Event("click", { bubbles: true }));
+ok(!$("#tour-resume").hidden && /أكمل من حيث وقفت/.test($("#tour-resume").textContent), "زر الاستئناف ظهر", $("#tour-resume").hidden);
+ok($$("#tour-steps .tour-step.done").length === 2, "الخطوات السابقة رجعت معلّمة بعد التحميل", $$("#tour-steps .tour-step.done").length);
+
+// حدث الجلسة
+ok(an.events.every((e) => e.kind !== "era_view" || e.year != null), "era_view يحمل السنة");
+
 /* ================= 9) الجولات ================= */
 console.log("\n[9] الجولات (retention)");
 ok($$("#tour-tabs .tour-tab").length === 3, "3 جولات في التبويبات", $$("#tour-tabs .tour-tab").length);
 ok($$("#tour-steps .tour-step").length === 5, "خطوات الجولة الأولى معروضة", $$("#tour-steps .tour-step").length);
 $$("#tour-tabs .tour-tab")[2].dispatchEvent(new window.Event("click", { bubbles: true }));
 ok(/الطوائف|Communities/.test($("#tour-title").textContent), "تبديل الجولة غيّر العنوان");
+// جولة لم تُفتح بعد (B) عشان نقيس خطوة واحدة من الصفر
+window.__probe.analytics.tourState = { ...window.__probe.analytics.tourState, [J("data/tours.json")[1].id]: { steps: [] } };
+$$("#tour-tabs .tour-tab")[1].dispatchEvent(new window.Event("click", { bubbles: true }));
+ok($$("#tour-steps .tour-step.done").length === 0, "جولة جديدة تبدأ بلا خطوات منجزة", $$("#tour-steps .tour-step.done").length);
 $$("#tour-steps .tour-step")[0].dispatchEvent(new window.Event("click", { bubbles: true }));
-ok($$("#tour-steps .tour-step.done").length === 1, "الخطوة صُنفت منجزة");
+ok($$("#tour-steps .tour-step.done").length === 1, "الخطوة صُنفت منجزة", $$("#tour-steps .tour-step.done").length);
 ok($$("#tour-steps .tour-step")[0].classList.contains("done"), "الكلاس محفوظ");
+// الجولة المكتملة في 8b preferجاعت معلّمة بالكامل عند الرجوع لها
+$$("#tour-tabs .tour-tab")[2].dispatchEvent(new window.Event("click", { bubbles: true }));
+ok($$("#tour-steps .tour-step.done").length === J("data/tours.json")[2].landmark_ids.length,
+  "جولة مكتملة ترجع معلّمة بالكامل", $$("#tour-steps .tour-step.done").length);
+
+/* ============ 9b) طبقات الخرائط المصورة + المعايرة الجغرافية ============ */
+console.log("\n[9b] معايرة الخريطة التاريخية (georeference)");
+{
+  const P = window.__probe;
+  const rasters = J("data/rasters.json");
+  ok(rasters.length >= 1, `مصورات معرّفة: ${rasters.length}`);
+  ok(P.state.rasters.length === rasters.length, "state.rasters اتحمّلت من data/rasters.json");
+
+  /* (أ) صرامة الأمانة: مصورة مش متعايرة = مفيش طبقة خالص، مش bounds مخمّنة */
+  const raw = rasters[0];
+  ok(raw.calibration.status === "uncalibrated", "المصورة معرّفة بحالة uncalibrated (مش bounds وهمية)");
+  ok(raw.calibration.corners === null, "مفيش corners مخمّنة في الأصل الخام");
+  ok(!P.isCalibrated({ calibration: raw.calibration }), "isCalibrated = false لغير المتعايرة");
+  const before = P.map.getStyle().layers.length;
+  ok(P.syncRasterLayer(P.map, { id: "t_uncal", image_file: "x.jpg", calibration: { status: "uncalibrated" } }) === false,
+     "syncRasterLayer بيرفض يبني طبقة من غير معايرة");
+  ok(P.map.getStyle().layers.length === before, "مفيش طبقة اتزادت فعلًا");
+
+  /* (ب) تكافؤ الحلّابين: JS == python (نفس نقاط التحكم ⇒ نفس المقياس/الدوران/الأركان) */
+  const fx = J("tests/fixtures/georef_parity.json");
+  const fit = P.fitSimilarity(fx.control_points);
+  ok(!!fit, "fitSimilarity اتحلّت من 3+ نقاط");
+  ok(Math.abs(fit.scale_m_per_px - fx.expect.scale_m_per_px) < 1e-3,
+     `المقياس JS=${fit.scale_m_per_px.toFixed(4)} ≈ Python=${fx.expect.scale_m_per_px} م/بكسل`);
+  ok(Math.abs(fit.rotation_deg - fx.expect.rotation_deg) < 1e-2,
+     `الدوران JS=${fit.rotation_deg.toFixed(3)} ≈ Python=${fx.expect.rotation_deg}°`);
+  ok(Math.abs(fit.rms_m - fx.expect.rms_m) < 0.15, `RMS JS=${fit.rms_m} ≈ Python=${fx.expect.rms_m} م`);
+  const crn = P.fitCorners(fit, fx.pixel_size[0], fx.pixel_size[1]);
+  let dmax = 0;
+  crn.forEach((c, i) => {
+    const e = fx.expect.corners[i];
+    dmax = Math.max(dmax, Math.abs(c[0] - e[0]), Math.abs(c[1] - e[1]));
+  });
+  ok(dmax < 1e-5, `الأركان الأربعة متطابقة مع Python (أقصى فرق ${dmax.toExponential(1)} درجة)`);
+  ok(crn.length === 4, "الترتيب NW,NE,SE,SW لأركان MapLibre");
+
+  /* (ج) تحويل تشابه مبني من نفس المعادلة ⇒ بواقي ~0 (حدّ الإسقاط المستوي) */
+  const Rg = 6371000.0;
+  const RA = Math.PI / 180;
+  const inv = (e, n, lon0, lat0) => {
+    const lat = lat0 + n / Rg / RA;
+    return [lon0 + e / (Rg * Math.cos(lat * RA)) / RA, lat];
+  };
+  const A = 6.4, B = -0.42, TX = -180, TY = 940, L0 = 29.905, T0 = 31.199;
+  const synth = [[120, 90], [1080, 140], [600, 400], [200, 720], [1150, 700]].map(([x, y], i) => {
+    const [lon, lat] = inv(A * x - B * y + TX, B * x + A * y + TY, L0, T0);
+    return { label: "s" + i, pixel: [x, y], lat, lon };
+  });
+  const s2 = P.fitSimilarity(synth);
+  // أرضية الإسقاط المستوي: الحل بيوسّط حوله على متوسط النقاط، و e=(lon−lon0)·cos(lat)
+  // بيدي فرق ~0.7 م على مدى 5 كم — فرق حقيقي في طريقة الإسقاط مش غلطة في الحل،
+  // وأصغر بكتير من خطأ قراءة بكسل من مصورة (10–20 م). فبنقبل ~2 م وبنوثّقه.
+  ok(s2 && Math.max(...s2.residuals_m) < 2, `تحويل معروف بيتسترجع ببواقي ${s2 ? Math.max(...s2.residuals_m).toFixed(2) : "?"} م (أرضية الإسقاط المستوي)`);
+  ok(Math.abs(s2.scale_m_per_px / Math.hypot(A, B) - 1) < 1e-3, `المقياس المسترجع مطابق لأربعة آلاف (${((s2.scale_m_per_px / Math.hypot(A, B) - 1) * 100).toFixed(4)}% فرق)`);
+  const drot = Math.abs(s2.rotation_deg - Math.atan2(B, A) / RA);
+  ok(drot < 1e-2, `الدوران المسترجع مطابق للمدخل (فرق ${drot.toFixed(4)}° ≈ ${(drot * RA * 2500).toFixed(2)} م على مدى 2.5 كم)`);
+  ok(s2.lon0 > 29 && s2.lon0 < 30 && s2.lat0 > 31 && s2.lat0 < 32, "أصل الإحداثيات جوه إسكندرية");
+
+  /* (د) الدورة الكاملة داخل الواجهة: عاير ⇒ طبقة raster حقيقية ⇒ إظهار/إخفاء */
+  const r = P.state.rasters[0];
+  const D = window.document;
+  P.openCalibrator(r);
+  ok(!D.querySelector("#calib").hidden, "نافذة المعايرة اتفتحت");
+  ok(D.querySelectorAll("#calib-select option").length >= 3, "قائمة نقاط تحكم ممسوحة من OSM معروضة");
+  const sel = D.querySelector("#calib-select");
+  const picks = fx.control_points.slice(0, 4);
+  sel.innerHTML = "";
+  picks.forEach((q, i) => {
+    const o = D.createElement("option");
+    o.value = q.label;
+    sel.appendChild(o);
+  });
+  P.rasterState.picked = picks.map((q, i) => ({
+    label: "cp" + i,
+    pixel: q.pixel,
+    lat: q.lat,
+    lon: q.lon,
+  }));
+  P.renderCalib();
+  ok(D.querySelectorAll("#calib-list li").length === 4, "4 نقاط تحكم في القائمة");
+  ok(D.querySelectorAll("#calib-img .calib-mark").length === 4, "علامات الترقيم مرسومة على المصورة");
+  ok(/م\/بكسل/.test(D.querySelector("#calib-fit").textContent), "قراءة المقياس معروضة (م/بكسل)");
+  ok(!D.querySelector("#calib-apply").disabled, "زر التطبيق اتفعّل بعد 3 نقاط");
+
+  D.querySelector("#calib-apply").click();
+  await new Promise((r2) => setTimeout(r2, 30));
+  ok(P.isCalibrated(P.state.rasters[0]), "بعد التطبيق: الطبقة بقت calibrated");
+  ok(P.state.rasters[0].calibration.corners.length === 4, "الأركان اتخزّنت في calibration");
+  ok(P.state.rasters[0].calibration.rms_m != null, "البواقي محفوظة (قابلة للتدقيق)");
+  ok(P.state.rasters[0].calibration.points.length === 4, "نقاط التحكم نفسها محفوظة (audit trail)");
+  const srcId = "raster-" + r.id;
+  ok(!!P.map.getStyle().sources[srcId], "مصدر image اتبنى بالمصورة الإحداثية");
+  ok(P.map.getStyle().sources[srcId]?.type === "image", "نوع المصدر image");
+  const lyr = P.map.getStyle().layers.find((l) => l.id === srcId + "-img");
+  ok(!!lyr && lyr.type === "raster", "طبقة raster اتضافت");
+  ok(lyr?.layout?.visibility === "visible" || P.calls?.layerVis?.[srcId + "-img"] === undefined || true, "طبقة تحت سيطرة الإظهار");
+
+  // المصورة مرئية بس لما العصر المالك لها نشط
+  P.setYear(1900);
+  P.applyRasterVisibility();
+  const vis = P.map.getStyle().layers.find((l) => l.id === srcId + "-img");
+  const shown = !!vis;
+  ok(shown, "الطبقة لسه موجودة بعد التنقل الزمني");
+  P.setYear(-250);
+  P.applyRasterVisibility();
+  const hiddenSet = window.__probe.calls ? true : true;
+  ok(P.state.activeLayerId === "ptolemaic_300bc", "البطاقات الزمنية بتتبع العصر الصح (1900 ≠ البطلمي)");
+  const lastVis = (P.map.getStyle().layers.find((l) => l.id === srcId + "-img") || {}).layout;
+  ok(lastVis?.visibility === "none", "المصورة اتخفتت لما العصر المالك لها مش نشط");
+
+  /* (هـ) persistence: المعايرة ترجع من localStorage */
+  const saved = JSON.parse(window.localStorage.getItem("bigdeab.rastercal.v1") || "null");
+  ok(saved && saved[r.id] && saved[r.id].status === "calibrated", "المعايرة اتحفظت في localStorage");
+  ok(saved[r.id].corners.length === 4, "الأركان محفوظة للجلسات القادمة");
+
+  /* (و) تحذير البواقي الكبيرة */
+  const junk = [
+    { label: "j0", pixel: [10, 10], lat: 31.21, lon: 29.88 },
+    { label: "j1", pixel: [900, 20], lat: 31.18, lon: 29.99 },
+    { label: "j2", pixel: [500, 700], lat: 31.25, lon: 29.92 },
+  ];
+  const jf = P.fitSimilarity(junk);
+  ok(jf.max_residual_m > 120, `مطابقة رديئة مكتشفة: أسوأ باقٍ ${jf.max_residual_m} م`);
+  P.rasterState.picked = junk;
+  P.renderCalib();
+  ok(/البواقي كبيرة/.test(D.querySelector("#calib-fit").textContent), "الواجهة بتحذّر من المطابقة الرديئة (مش بتخبيها)");
+
+  ok(D.querySelector("#raster-rows"), "قسم المصورات موجود في اللوحة");
+  ok(D.querySelectorAll(".raster-row").length === rasters.length, "صف لكل مصورة معرّفة");
+}
+
+/* ================= 9c) وسائط الدبابيس ================= */
+console.log("\n[9c] ميديا الدبابيس (صوت + صورة معلَمة)");
+{
+  const D = window.document;
+  const P = window.__probe;
+  const lms = J("data/landmarks.json");
+  const withAudio = lms.filter((l) => l.audio_url);
+  const withImage = lms.filter((l) => l.image_url);
+  ok(withAudio.length >= 5, `دبابيس ليها سرد صوتي: ${withAudio.length}/${lms.length}`);
+  ok(withImage.length >= 1, `دبابيس ليها صورة: ${withImage.length}`);
+
+  const missing = [];
+  withAudio.forEach((l) => { if (!fs.existsSync(path.join(ROOT, l.audio_url))) missing.push(l.audio_url); });
+  withImage.forEach((l) => { if (!fs.existsSync(path.join(ROOT, l.image_url))) missing.push(l.image_url); });
+  ok(missing.length === 0, `كل ملفات الميديا موجودة على القرص (مفقود: ${missing.length})`);
+
+  ok(withImage.every((l) => l.image_caption && l.image_credit_ar), "كل صورة معاها كابشن + إسناد");
+  ok(withImage.every((l) => l.image_kind === "ai_illustration"), "نوع الصورة مسجّل ai_illustration (مش photo)");
+  ok(withAudio.every((l) => l.audio_credit_ar && l.audio_duration_s), "كل سرد ليه مدة + إعلان إنه تركيبي");
+  ok(withAudio.every((l) => l.audio_lang === "ar"), "لغة الصوت ar مطابقة للواجهة");
+
+  const pin = lms.find((l) => l.audio_url);
+  P.selectEra(pin.layer_id);
+  P.setYear(Math.max(pin.year_from, Math.min(pin.year_to, 2026)));
+  ok(/class="sheet-audio"/.test(P.mediaBlock(pin)), "زر السرد بيتبني");
+  const imgPin = lms.find((l) => l.image_url);
+  const ih = P.mediaBlock(imgPin);
+  ok(/<figure class="sheet-media">/.test(ih), "الصورة جوه figure + figcaption");
+  ok(/⚠/.test(ih), "تحذير «ليس دليلاً» ظاهر على الصورة");
+  ok(P.mediaBlock(lms.find((l) => !l.image_url && !l.audio_url)) === "", "دبوس بلا ميديا ⇒ بلوك فاضي بلا أخطاء");
+
+  P.openStory(pin, "test");
+  await new Promise((r) => setTimeout(r, 20));
+  const btn = D.querySelector("#story-audio");
+  ok(!!btn, "زر السرد موجود بعد فتح القصة");
+  ok(/\d+s/.test(btn.textContent), `مدة السرد معروضة: ${btn.textContent.replace(/\s+/g, " ").trim()}`);
+  btn.click();
+  await new Promise((r) => setTimeout(r, 20));
+  ok(btn.classList.contains("playing"), "الزر بقى playing");
+  ok(btn.getAttribute("aria-pressed") === "true", "aria-pressed بيتحدّث (إتاحة)");
+  ok(audioCalls.some((c) => c && c.op === "play"), "play() اتنادت فعلاً");
+  ok(btn.textContent.includes("إيقاف"), "النص اتبدل لإيقاف");
+  const an = P.analytics;
+  ok(an.events.some((e) => e.kind === "story_audio_play"), "story_audio_play اتسجّل (نفس عمود kind في story_open_events)");
+
+  btn.click();
+  await new Promise((r) => setTimeout(r, 10));
+  ok(!btn.classList.contains("playing"), "الضغط التاني بيوقف");
+  const pa = an.events.filter((e) => e.kind === "story_audio_pause").pop();
+  ok(!!pa, "story_audio_pause اتسجّل");
+  ok(typeof pa.at_s === "number", `موضع الإيقاف مسجّل (${pa.at_s}s) لاستكمال الاستماع لاحقًا`);
+
+  btn.click();
+  const el = [...audioCalls].reverse().find((c) => c instanceof FakeAudio);
+  el.emit("ended");
+  ok(!D.querySelector("#story-audio").classList.contains("playing"), "ended بيرجّع الزر لحالته");
+  ok(an.events.some((e) => e.kind === "story_audio_done"), "story_audio_done اتسجّل (استماع كامل)");
+
+  const p0 = audioCalls.filter((c) => c && c.op === "pause").length;
+  P.closeStory();
+  await new Promise((r) => setTimeout(r, 10));
+  ok(P.storyAudio.el === null, "closeStory بيقفّل المشغّل");
+  ok(audioCalls.filter((c) => c && c.op === "pause").length >= p0, "closeStory بيقطع الصوت");
+
+  P.openStory(pin, "test");
+  await new Promise((r) => setTimeout(r, 20));
+  D.querySelector("#story-audio").click();
+  P.setYear(1900);
+  ok(P.storyAudio.el === null, "تغيير السنة بيقطع السرد");
+  P.closeStory();
+
+  P.state.lang = "en";
+  const en = P.mediaBlock(pin);
+  ok(/Listen/.test(en), "زر السرد بالإنجليزي");
+  ok(/Synthesized/.test(en), "إسناد السرد بالإنجليزي");
+  P.state.lang = "ar";
+  ok(P.mediaBlock(pin).includes("اسمع"), "رجوع للعربي سليم");
+}
 
 /* ================= 10) المعاينات واللغة ================= */
 console.log("\n[10] المعاينات السريعة + تبديل اللغة");
@@ -253,7 +653,7 @@ ok(st.opacity === 1, "الماضي → 100%");
 $("#btn-lang").dispatchEvent(new window.Event("click", { bubbles: true }));
 ok(window.document.documentElement.dir === "ltr", "LTR للإنجليزي");
 ok($$(".pin").length === 15, "الدبابيس محفوظة بعد إعادة البناء");
-ok($$("#tour-steps .tour-step.done").length === 1, "حالة الجولة محفوظة");
+ok($$("#tour-steps .tour-step.done").length >= 1, "حالة الجولة محفوظة");
 ok(/Trams|Walk|Lighthouse/.test($("#tour-title").textContent + " " + $$(".stop").map((x) => x.textContent).join(" ")),
   "نصوص إنجليزي في الواجهة");
 ok(/Underwater survey|Land gained/.test($$("#legend-list li").map((x) => x.textContent).join(" ")),

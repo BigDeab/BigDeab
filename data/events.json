@@ -1,0 +1,182 @@
+[
+  {
+    "id": "founding_331bc",
+    "year": -331,
+    "title_ar": "الإسكندر يؤسس المدينة",
+    "title_en": "Alexander founds the city",
+    "note_ar": "البداية: مدينة على لسان أرض بين البحر وبحيرة مريوط، بمخطط هوداينكس المستقيم.",
+    "note_en": "A city on a spit between the sea and Lake Mareotis, on the straight Hippodamian grid.",
+    "layer_id": "ptolemaic_300bc",
+    "landmark_id": "brucheion_mouseion"
+  },
+  {
+    "id": "pharos_built",
+    "year": -280,
+    "title_ar": "بناء المنارة",
+    "title_en": "The Lighthouse is built",
+    "note_ar": "بطليموس الثاني يكمل المنارة (يُنسب لسوتراتوس الكنيدي) — أعلى بناء في العالم لقرون.",
+    "note_en": "Ptolemy II completes the Pharos — the tallest structure in the world for centuries.",
+    "layer_id": "ptolemaic_300bc",
+    "landmark_id": "pharos_site"
+  },
+  {
+    "id": "caesar_fire",
+    "year": -48,
+    "title_ar": "حريق قيصر",
+    "title_en": "Caesar's fire",
+    "note_ar": "حريق الميناء في حرب قيصر وبطليموس الثالث عشر: ضربة لمكتبة المدينة وأحياء الميناء.",
+    "note_en": "Fire in the harbour during Caesar's Alexandrine war — a blow to the city's books and dockyards.",
+    "layer_id": "ptolemaic_300bc",
+    "landmark_id": "brucheion_mouseion"
+  },
+  {
+    "id": "serapeum_destroyed",
+    "year": 391,
+    "title_ar": "هدم السيرابيوم",
+    "title_en": "The Serapeum is destroyed",
+    "note_ar": "بعد مرسوم ثيودوسيوس، يتهدم السيرابيوم على تل الدكسة — نهاية المرحلة المعبدية للمدينة.",
+    "note_en": "After Theodosius' decree the Serapeum on the Dikseller hill is destroyed.",
+    "layer_id": "ptolemaic_300bc",
+    "landmark_id": "serapeum"
+  },
+  {
+    "id": "arab_conquest",
+    "year": 641,
+    "title_ar": " الفتح العربي",
+    "title_en": "Arab conquest",
+    "note_ar": "عمرو بن العاص يدخل إسكندرية؛ المدينة تفقد تدريجياً مركزها لصالح الفسطاط، ويبدأ تحولها لمدينة صغيرة.",
+    "note_en": "Amr ibn al-As enters Alexandria; the city slowly loses its weight to Fustat.",
+    "layer_id": "ptolemaic_300bc",
+    "landmark_id": null
+  },
+  {
+    "id": "citadel_1477",
+    "year": 1477,
+    "title_ar": "قلعة قايتباي",
+    "title_en": "Qaitbay Citadel",
+    "note_ar": "الأشرف قايتباي يبني القلعة على أساس المنارة القديمة — آخر أثر حي لمعجزة الدنيا.",
+    "note_en": "Qaitbay builds the citadel on the lighthouse's foundations.",
+    "layer_id": "current",
+    "landmark_id": "qaitbay"
+  },
+  {
+    "id": "mahmudiyah_1820",
+    "year": 1820,
+    "title_ar": "محفر المحمودية",
+    "title_en": "Mahmudiyah Canal",
+    "note_ar": "محمد علي يحفر المحمودية (1818–1821) بإشراف كوست: مية عذبة وملاحة للبحيرة، ورجّعت الحياة للمدينة.",
+    "note_en": "The Mahmudiyah canal brings fresh water and navigation — the city's restart.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "misr_station_rail"
+  },
+  {
+    "id": "railway_1856",
+    "year": 1856,
+    "title_ar": "أول سكة حديد في أفريقيا",
+    "title_en": "Africa's first railway",
+    "note_ar": "خط الإسكندرية–كاوبري (1854–1856) يوصل إلى محطة الرمل: المدينة بتتصل بالقاهرة وبحيرة مريوط.",
+    "note_en": "The Alexandria–Cairo line reaches Ramleh: the city links to Cairo and the lake.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "misr_station_rail"
+  },
+  {
+    "id": "horse_tram_1863",
+    "year": 1863,
+    "title_ar": "ترام خيول 1863",
+    "title_en": "Horse tram, 1863",
+    "note_ar": "أول ترام في أفريقيا: خيوط على 4 كم من المحطة للجمرك. البخار مكانها من أغسطس 1863.",
+    "note_en": "The first tram in Africa — 4 km horse-worked, steam from August 1863.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "raml_station"
+  },
+  {
+    "id": "bombardment_1882",
+    "year": 1882,
+    "title_ar": "قصف 11–13 يوليو 1882",
+    "title_en": "The bombardment of 1882",
+    "note_ar": "10 ونص ساعة قصف إنجليزي، وبعدها حريق أكل الحي الأوروبي الغني يومين. 600–700 قتيل وناس كتير هاجرت.",
+    "note_en": "10½ hours of British shelling, then a two-day fire in the wealthy European quarter; 600–700 dead and mass flight.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "place_mohamed_ali"
+  },
+  {
+    "id": "municipality_1890",
+    "year": 1890,
+    "title_ar": "المجلس البلدي 1890",
+    "title_en": "The Municipality, 1890",
+    "note_ar": "تأسيس بلدية إسكندرية (5 يناير 1890): تنظيم الشوارع، الردميات، والنقل العام.",
+    "note_en": "The municipality is founded — streets, reclamation and public transport.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "place_mohamed_ali"
+  },
+  {
+    "id": "bourse_1888",
+    "year": 1888,
+    "title_ar": "بورصة القطن",
+    "title_en": "The Cotton Bourse",
+    "note_ar": "اتأسست في كافروبا دي يوروب (ساحة القناصل) 1888، والمبنى بقى سمة ساحة محمد علي.",
+    "note_en": "Founded 1888 at the Place des Consuls; the building becomes the face of Place Mohamed Ali.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "place_mohamed_ali"
+  },
+  {
+    "id": "electric_tram_1897",
+    "year": 1897,
+    "title_ar": "الكهربية: الترام الأصفر 1897",
+    "title_en": "Electric tram, 1897",
+    "note_ar": "أول ترام كهربائي في إسكندرية (11 سبتمبر 1897، شركة بلجيكية SATA/Otlet): ساحة سانت كاترين ← المكس.",
+    "note_en": "Alexandria's electric tram runs on 11 September 1897: Saint Catherine to El Max.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "raml_station"
+  },
+  {
+    "id": "graeco_roman_1895",
+    "year": 1895,
+    "title_ar": "افتتاح متحف اليوناني الروماني",
+    "title_en": "Graeco-Roman Museum opens",
+    "note_ar": "المبنى الجديد (ديتريخ وشتاين) يفتح 26 سبتمبر 1895 بعد حجر أساس 1894 — أول متحف بالمدينة.",
+    "note_en": "The Dittrich & Stein building opens on 26 September 1895.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "kom_el_dikka"
+  },
+  {
+    "id": "ramleh_electric_1903",
+    "year": 1903,
+    "title_ar": "كهربية خط الرمل 1903",
+    "title_en": "Ramleh line electrified",
+    "note_ar": "البخار على خط الرمل يتحول للكهرباء (31 ديسمبر 1903، اكتمل 25 يناير 1904) — التمدد الساحلي الشرقي.",
+    "note_en": "The steam Ramleh line is electrified by January 1904, opening the eastern shore.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "raml_station"
+  },
+  {
+    "id": "cavafy_iapempton",
+    "year": 1915,
+    "title_ar": "كفافيس ونهاية المدينة متعددة الثقافات",
+    "title_en": "Cavafy and the end of the cosmopolitan city",
+    "note_ar": "سنة 1915 آخر خرائط الطبقة: الأجانب خمس السكان، والحي الأوروبي اتبنى بعد 1882 على الشبكة دي.",
+    "note_en": "1915 closes this layer's map: a fifth of the population foreign, the quarter rebuilt after 1882.",
+    "layer_id": "early_modern_1855_1915",
+    "landmark_id": "cavafy"
+  },
+  {
+    "id": "modern_library",
+    "year": 2002,
+    "title_ar": "مكتبة الإسكندرية الجديدة",
+    "title_en": "The new Bibliotheca",
+    "note_ar": "المكتبة تتفتح 2002 قرب الموقع القديم — إشارة رجوع الواجهة البحرية للمدينة.",
+    "note_en": "The Bibliotheca opens in 2002 near the ancient site.",
+    "layer_id": "current",
+    "landmark_id": null
+  },
+  {
+    "id": "antirhodos_survey",
+    "year": 1996,
+    "title_ar": "مسح الميناء المغروق",
+    "title_en": "Sunken harbour surveyed",
+    "note_ar": "فرنك جوديو/IEASM يمسح القصور والتمونيم والأنتيرودوس تحت الميناء الشرقي بالسونار والماجنيتوميتر.",
+    "note_en": "IEASM maps the palaces, Timonium and Antirhodos under the eastern harbour.",
+    "layer_id": "ptolemaic_300bc",
+    "landmark_id": "antirhodos"
+  }
+]
