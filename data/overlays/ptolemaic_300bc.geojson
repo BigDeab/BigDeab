@@ -1,0 +1,170 @@
+{
+  "type": "FeatureCollection",
+  "id": "ptolemaic_300bc",
+  "name_ar": "إسكندرية البطلمية والرومانية (إعادة بناء توضيحية)",
+  "generated_for": "MVP prototype — schematic reconstruction, not a survey",
+  "attribution": "مستوحى من إعادة بناء محمود بك الفلكي (1866/1872) وخرائط الساحل السكندري",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "urban_extent",
+        "name_ar": "حدود المدينة البطلمية التقريبية",
+        "name_en": "Approximate Ptolemaic city extent",
+        "confidence": "estimated",
+        "note_ar": "النطاق العام للمسور القديم. الأجزاء المغمورة والمزاحة بالرواسب لا يمكن تحديدها بمسح دقيق من هذا النموذج."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [29.8880, 31.1900],
+          [29.9255, 31.1885],
+          [29.9280, 31.2010],
+          [29.9160, 31.2052],
+          [29.9000, 31.2068],
+          [29.8885, 31.2055],
+          [29.8880, 31.1900]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "royal_quarter",
+        "name_ar": "الحي الملكي والبحيرات الداخلية (تقديري)",
+        "name_en": "Royal quarter & inner basins (estimated)",
+        "confidence": "estimated",
+        "note_ar": "منطقة لوخياس والميناء الملكي التي يُعتقد أنها غرقت أو تبدل خط ساحلها؛ موضحة كتقدير بصري لا كحدود أثرية مؤكدة."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [29.8885, 31.2055],
+          [29.9000, 31.2068],
+          [29.8995, 31.2128],
+          [29.8880, 31.2120],
+          [29.8885, 31.2055]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "coastline",
+        "name_ar": "خط الساحل البطلمي التقديري",
+        "name_en": "Estimated Ptolemaic coastline",
+        "confidence": "estimated",
+        "note_ar": "البحر كان ينفذ إلى مناطق هي يابسة اليوم، بينما تقدّم الشاطئ شمالاً في منطقة المنشية وبحري بسبب رواسب هيبتاستاديوم."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [29.8880, 31.2120],
+          [29.8995, 31.2128],
+          [29.9160, 31.2052],
+          [29.9280, 31.2010],
+          [29.9365, 31.1990]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "causeway",
+        "name_ar": "جسر هيبتاستاديوم",
+        "name_en": "Heptastadion causeway",
+        "confidence": "high",
+        "note_ar": "محور الجسر الواصل إلى جزيرة فاروس (نحو 7 أستادياً). اتساع اليابسة الحالية فوقه هو ما يجعل وسط الساحل هنا يبدو مختلفاً عن الخريطة القديمة."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [29.8885, 31.2055],
+          [29.8840, 31.2088],
+          [29.8790, 31.2122]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "pharos",
+        "name_ar": "جزيرة فاروس (نطاق تقديري)",
+        "name_en": "Island of Pharos (approx. extent)",
+        "confidence": "estimated",
+        "note_ar": "جزيرة فاروس اندمجت باليابسة بعد تراكم الرواسب شرق الجسر؛ هذا النطاق توضيحي لموضعها التقريبي."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [29.8700, 31.2100],
+          [29.8790, 31.2122],
+          [29.8775, 31.2175],
+          [29.8685, 31.2162],
+          [29.8700, 31.2100]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "street_major",
+        "name_ar": "الشارع الملكي (كانوبيك)",
+        "name_en": "Canopic Way (Royal Street)",
+        "confidence": "estimated",
+        "note_ar": "محور الشارع الرئيسي الممتد شرق–غرب من باب إلى باب. إعادة البناء هنا مبنية على شبكة محمود بك الفلكي، وليست خطاً مسحياً مؤكداً."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [29.8885, 31.2046],
+          [29.8980, 31.2022],
+          [29.9090, 31.1998],
+          [29.9200, 31.1972],
+          [29.9280, 31.1955]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "street_minor",
+        "name_ar": "شبكة الشوارع المتقاطعة (توضيحية)",
+        "name_en": "Cross-street grid (schematic)",
+        "confidence": "estimated",
+        "note_ar": "نمط الشطرنج البطلمي (كل 1000 قدم تقريباً). المواقف الفردية للشوارع غير مؤكدة في النموذج الأولي."
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [[29.8940, 31.2060], [29.8955, 31.1900]],
+          [[29.9020, 31.2058], [29.9035, 31.1892]],
+          [[29.9100, 31.2050], [29.9115, 31.1888]],
+          [[29.9180, 31.2038], [29.9195, 31.1886]],
+          [[29.8890, 31.1960], [29.9270, 31.1946]],
+          [[29.8890, 31.2000], [29.9275, 31.1984]]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "quarter",
+        "name_ar": "حي البروكيون (الربع الجنوبي الغربي)",
+        "name_en": "Brucheion / south-west quarter",
+        "confidence": "estimated",
+        "note_ar": "تقدير لموضع الأحياء الجنوبية الغربية التي تضم اليوم مناطق مثل كوم الدكة وطريق القاهرة القديم."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [29.8895, 31.1905],
+          [29.9090, 31.1890],
+          [29.9100, 31.1960],
+          [29.8895, 31.1972],
+          [29.8895, 31.1905]
+        ]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>إسكندرية عبر الزمن — MVP</title>
+<meta name="description" content="طبقات زمنية لإسكندرية: البطلمية/الرومانية، الحديثة المبكرة 1855–1915، والأساس المرجعي الحالي — مع دبابيس القصص وشريط شفافية." />
+<link rel="stylesheet" href="vendor/maplibre-gl.css" />
+<link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+<div id="map" aria-label="خريطة إسكندرية"></div>
+
+<!-- الشريط العلوي: الهوية + مفتاح اللغة -->
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">⏳</span>
+    <span class="brand-text">
+      <b data-i18n="app_title">إسكندرية عبر الزمن</b>
+      <small data-i18n="app_sub">نموذج أولي · 3 طبقات زمنية</small>
+    </span>
+  </div>
+  <div class="topbar-actions">
+    <button id="btn-locate" class="icon-btn" title="موقعي (GPS)" data-i18n-title="locate">
+      <span aria-hidden="true">◎</span>
+    </button>
+    <button id="btn-reset" class="icon-btn" title="إعادة ضبط المنظور" data-i18n-title="reset_view">
+      <span aria-hidden="true">⌂</span>
+    </button>
+    <button id="btn-lang" class="lang-btn" title="تبديل اللغة">EN</button>
+  </div>
+</header>
+
+<!-- لوحة الطبقات: المفاتيح + شريط الشفافية + المفتاح اللوني -->
+<aside class="panel" id="panel" aria-label="لوحة الطبقات">
+  <div class="panel-head">
+    <h2 data-i18n="layers">الطبقات</h2>
+    <button id="panel-close" class="icon-btn sm" aria-label="إغلاق">✕</button>
+  </div>
+
+  <div class="presets" role="group" aria-label="معاينات سريعة">
+    <button class="preset" data-preset="past" data-i18n="preset_past">الماضي</button>
+    <button class="preset" data-preset="blend" data-i18n="preset_blend">خليط 50٪</button>
+    <button class="preset" data-preset="present" data-i18n="preset_present">الحاضر</button>
+  </div>
+
+  <div id="layer-rows"></div>
+
+  <section class="opacity-box">
+    <div class="row-label">
+      <span data-i18n="opacity">شفافية الطبقة النشطة</span>
+      <b id="opacity-value">75%</b>
+    </div>
+    <input type="range" id="opacity" min="0" max="100" step="1" value="75" aria-label="الشفافية" />
+  </section>
+
+  <section class="legend">
+    <h3 data-i18n="legend">مفتاح الخريطة</h3>
+    <ul id="legend-list"></ul>
+  </section>
+
+  <section class="notes">
+    <h3 data-i18n="sources">المصادر والرخصة</h3>
+    <div id="source-notes"></div>
+    <p class="disclaimer" data-i18n="disclaimer">تنويه مصداقية</p>
+  </section>
+</aside>
+
+<button id="panel-open" class="fab" aria-label="فتح لوحة الطبقات">☰</button>
+
+<!-- شريط الزمن: التبديل بين الطبقات الثلاث -->
+<nav class="timeline" aria-label="شريط الزمن">
+  <div class="timeline-head">
+    <span id="era-year" class="era-year">اليوم</span>
+    <span id="era-title" class="era-title">الخريطة المرجعية الحالية</span>
+  </div>
+  <input type="range" id="timeline" min="0" max="2" step="1" value="2" aria-label="التبديل بين العصور" />
+  <div class="timeline-stops" id="timeline-stops"></div>
+</nav>
+
+<!-- شريط الجولة (retention) -->
+<div class="tour-strip" id="tour-strip" hidden></div>
+
+<!-- ورقة القصة عند الضغط على الدبوس -->
+<div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+<article class="story-sheet" id="story-sheet" role="dialog" aria-modal="false" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <button id="sheet-close" class="icon-btn sm sheet-x" aria-label="إغلاق">✕</button>
+  <div class="sheet-body" id="sheet-body"></div>
+</article>
+
+<!-- تنبيهات -->
+<div class="toast" id="toast" hidden></div>
+<noscript>
+  <p style="padding:16px;font-family:sans-serif">هذا النموذج يحتاج JavaScript لعرض الخريطة.</p>
+</noscript>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

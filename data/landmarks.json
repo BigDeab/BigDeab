@@ -1,0 +1,53 @@
+[
+  {
+    "id": "heptastadion",
+    "layer_id": "ptolemaic_300bc",
+    "name_ar": "جسر هيبتاستاديوم",
+    "name_en": "Heptastadion Causeway",
+    "category": "lost_site",
+    "coordinates": [29.8886, 31.2010],
+    "short_summary": "الجسر اللي بناه البطالمة لربط المدينة بجزيرة فاروس، ومع تراكم الرواسب عبر القرون اتحول للمنطقة اللي فيها المنشية وبحري النهاردة.",
+    "short_summary_en": "The causeway built by the Ptolemies to link the city with the island of Pharos. Centuries of silt turned it into today's El-Manshiya and El-Bahri districts.",
+    "full_story": "كان هيبتاستاديوم جسراً طويلاً يبلغ نحو سبعة أستادياً (حوالي كيلومتر ومئتي متر) يمتد من بوابات المدينة إلى جزيرة فاروس، وفوقه جسران أو قناتان تسمحان بمرور السفن بين الميناء الشرقي والميناء الغربي. بمرور الزمن حجز الجسر الرواسب المنقولة بالتيارات البحرية، فاتسعت الأرض تدريجياً واختفت القنوات، وتحول الممر الضيق إلى اليابسة الممتدة التي تقوم عليها المنشية وبحري اليوم. لهذا السبب يظهر الشاطئ القديم في هذه الطبقة إلى الجنوب من شاطئ الكورنيش الحالي.",
+    "full_story_en": "The Heptastadion was roughly seven stadia long (about 1.2 km), linking the city gates to the island of Pharos, with bridges or channels allowing ships to pass between the Eastern and Western Harbours. Over the centuries it trapped drifting sediment, the channels silted up, and the narrow strip widened into the land now occupied by El-Manshiya and El-Bahri. That is why the ancient shoreline in this layer lies south of today's Corniche.",
+    "confidence": "high",
+    "image_url": null,
+    "audio_url": null,
+    "source_ref": "محمود بك الفلكي (1866) / دراسات الساحل السكندري",
+    "source_ref_en": "Mahmoud Bey El-Falaki (1866) / studies of the Alexandrian coastline"
+  },
+  {
+    "id": "kom_el_dikka",
+    "layer_id": "ptolemaic_300bc",
+    "name_ar": "كوم الدكة",
+    "name_en": "Kom el-Dikka",
+    "category": "monument",
+    "coordinates": [29.9187, 31.2009],
+    "short_summary": "قلب الحي المدني في الإسكندرية القديمة: مسرح روماني، قاعات محاضرات، وفيلا أثرية ما زالت شاهدة على المدينة قبل تراكم الركام.",
+    "short_summary_en": "The civic heart of ancient Alexandria: a Roman theatre, lecture halls, and a villa preserved beneath the accumulated debris of centuries.",
+    "full_story": "تقع كوم الدكة على أرض الحي المركزي للإسكندرية البطلمية، قرب الشارع الملكي (Via Canopica) وبجوار الميناء الشرقي. كشفت الحفائر هنا عن مسرح روماني يتسع لنحو 600 متفرج، ومجموعة قاعات اعتُقد أنها استُخدمت للدرس والمحاضرات، إضافة إلى 'فيلا الأقواس' ذات الفسيفساء والحمامات. واسم 'كوم الدكة' يعود إلى كومة الركام (الكوم) التي تراكمت فوق المدينة القديمة، وهي السبب في ارتفاع أرض المنطقة عن مستوى الشارع الحالي.",
+    "full_story_en": "Kom el-Dikka occupies the central district of Ptolemaic Alexandria, near the Canopic Way and the Eastern Harbour. Excavations revealed a Roman theatre seating around 600 spectators, a complex of lecture halls, and the Villa of the Mosaic with baths and intricate floors. The name refers to the mound of debris that accumulated over the ancient city, raising the ground above the modern street level.",
+    "confidence": "high",
+    "image_url": null,
+    "audio_url": null,
+    "source_ref": "الهيئة العامة للآثار / بعثة الحفائر الأثرية بكوم الدكة",
+    "source_ref_en": "Egyptian Ministry of Tourism and Antiquities / Kom el-Dikka excavations"
+  },
+  {
+    "id": "raml_station",
+    "layer_id": "early_modern_1855_1915",
+    "name_ar": "محطة الرمل والكورنيش القديم",
+    "name_en": "Raml Station & Old Corniche",
+    "category": "street",
+    "coordinates": [29.9227, 31.2079],
+    "short_summary": "من هنا بدأت ملامح الإسكندرية الحديثة: محطة السكة الحديد في خمسينيات القرن التاسع عشر، والكورنيش الذي أعاد ربط المدينة بالبحر واتجه شرقاً.",
+    "short_summary_en": "Here the shape of modern Alexandria began: the railway station of the 1850s and the Corniche that reconnected the city to the sea and stretched eastward.",
+    "full_story": "مع منتصف القرن التاسع عشر وصل خط السكة الحديد إلى منطقة الرمل، فصارت محطة الرمل بوابة المدينة الجديدة ونواة التوسع العمراني نحو الشرق والجنوب. وبُني الكورنيش على امتداد الميناء الشرقي ليحل محل الشواطئ والأسوار القديمة، وتبعتها شبكة شوارع وميادين عرفت لاحقاً بوسط البلد. تُظهر طبقة 1855–1915 هذا التحول من مدينة محصورة حول الميناء القديم إلى مدينة حديثة ممتدة على طول الساحل.",
+    "full_story_en": "By the mid-19th century the railway reached the Raml district, making Raml Station the gateway to a new city and the nucleus of expansion eastward and southward. The Corniche was laid along the Eastern Harbour, replacing older shorelines and walls, followed by the street grid of what became Downtown. The 1855–1915 layer shows this shift from a compact harbour town to a modern city stretching along the coast.",
+    "confidence": "high",
+    "image_url": null,
+    "audio_url": null,
+    "source_ref": "خرائط 1915 / توسعات 1805–1955، مرصد العمران (رخصة مشاع إبداعي)",
+    "source_ref_en": "1915 maps / 1805–1955 urban expansion, Urban Observatory (CC licence)"
+  }
+]

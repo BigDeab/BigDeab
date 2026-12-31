@@ -1,0 +1,11 @@
+[
+  {
+    "id": "downtown_through_time",
+    "title_ar": "جولة وسط البلد عبر الزمن",
+    "title_en": "Downtown Through Time",
+    "description_ar": "ثلاث محطات تمشي فيها من جسر هيبتاستاديوم البطلمي إلى كوم الدكة، ثم تصعد إلى محطة الرمل التي رسمت ملامح المدينة الحديثة. تُقرأ المحطات من طبقات مختلفة، فاستخدم شريط الزمن للتنقل بينها.",
+    "description_en": "Three stops from the Ptolemaic causeway to Kom el-Dikka, ending at Raml Station, which shaped the modern city. Stops live in different layers, so use the timeline bar to switch between them.",
+    "duration_min": 45,
+    "landmark_ids": ["heptastadion", "kom_el_dikka", "raml_station"]
+  }
+]
