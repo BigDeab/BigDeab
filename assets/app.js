@@ -733,6 +733,14 @@ function buildLegend() {
   const present = layer && layer._overlay
     ? Array.from(new Set(layer._overlay.features.map((f) => f.properties.kind)))
     : [];
+  if (!present.length) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="key"></span><span>${
+      state.lang === "ar" ? "الأساس الحالي — بلا طبقة مخططة فوقه" : "Modern base — no planned overlay"
+    }</span>`;
+    ul.appendChild(li);
+    return;
+  }
   present.forEach((kind) => {
     const s = styleFor(kind);
     const li = document.createElement("li");
